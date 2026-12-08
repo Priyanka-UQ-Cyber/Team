@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI-enabled Cyber Forensics Lab | University of Queensland</title>
+<meta name="description" content="Newsroom of the AI-enabled Cyber Forensics Lab at The University of Queensland, led by Dr Priyanka Singh. Deepfake detection, multimedia forensics, privacy-preserving forensics, media provenance and AI security." />
+<meta property="og:title" content="AI-enabled Cyber Forensics Lab | University of Queensland" />
+<meta property="og:description" content="Deepfake detection, multimedia forensics, privacy-preserving forensics and AI security at UQ." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://impact-initiative.github.io/Team/" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* UQ accent */
+    --uq-purple: #51247a;
+    --uq-purple-soft: #7a4ea8;
+    --uq-tint: #f3eff8;
+
+    /* Newsroom neutrals (warm, LinkedIn-like) */
+    --ink: #1a1c1f;
+    --body: #3d4247;
+    --muted: #63676c;
+    --line: #e6e4e0;
+    --line-strong: #d6d3cd;
+    --paper: #ffffff;
+    --surface: #f4f2ee;
+
+    --radius: 10px;
+    --radius-sm: 8px;
+    --hairline: 0 0 0 1px rgba(20, 22, 28, 0.07);
+    --shadow: 0 2px 10px rgba(20, 22, 28, 0.06);
+    --shadow-lg: 0 16px 40px rgba(20, 22, 28, 0.14);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Inter, "Source Sans 3", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--uq-purple); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; display: block; }
+  ul { list-style: none; }
+
+  .container { max-width: 1128px; margin: 0 auto; padding: 0 20px; }
+  .skip-link { position: absolute; left: -999px; }
+  .skip-link:focus { left: 16px; top: 16px; padding: 10px 14px; background: white; z-index: 1000; border-radius: 8px; box-shadow: var(--shadow); }
+
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--hairline);
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; align-items: stretch; justify-content: space-between; gap: 16px; }
+  .logo { display: flex; align-items: center; font-weight: 800; color: var(--ink); letter-spacing: -0.015em; font-size: 16px; padding: 12px 0; }
+  .logo:hover { text-decoration: none; }
+  .logo-text small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+  .nav-links { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: flex-end; gap: 0 4px; font-size: 13.5px; }
+  .nav-links a {
+    display: flex; align-items: center; padding: 0 12px;
+    color: var(--muted); font-weight: 600;
+    border-bottom: 3px solid transparent;
+  }
+  .nav-links a:hover { color: var(--ink); border-bottom-color: var(--ink); text-decoration: none; }
+
+  /* ---------- Cover / identity ---------- */
+  /* Banner lives at images/uq-campus.jpg (16:9 photo of the Great Court, St Lucia).
+     The purple gradient sits underneath as a fallback, so a missing or misnamed
+     file degrades to the old band rather than a broken image. */
+  .cover-band {
+    height: 300px;
+    background-color: #2f1447;
+    background-image:
+      linear-gradient(180deg, rgba(26,10,40,0.10) 0%, rgba(26,10,40,0) 30%, rgba(26,10,40,0.22) 100%),
+      url("images/uq-campus.jpg"),
+      linear-gradient(115deg, #3d1a5c 0%, var(--uq-purple) 46%, var(--uq-purple-soft) 100%);
+    background-size: cover, cover, cover;
+    background-position: center, center 80%, center;
+    background-repeat: no-repeat;
+    position: relative; overflow: hidden;
+  }
+  .identity { margin-top: -58px; padding: 0 0 26px; }
+  .identity-card { padding: 26px 26px 22px; position: relative; }
+  .identity h1 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800; }
+  .identity .headline { margin-top: 6px; font-size: 16px; color: var(--body); max-width: 720px; }
+  .identity .headline em { font-style: normal; color: var(--uq-purple); font-weight: 700; }
+  .identity .locus { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+  .identity-actions { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 9px 18px; font-weight: 700; font-size: 14px; border: 1px solid transparent; cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+  .btn:hover { text-decoration: none; }
+  .btn-primary { color: #fff; background: var(--uq-purple); }
+  .btn-primary:hover { background: var(--uq-purple-soft); }
+  .btn-secondary { color: var(--uq-purple); border-color: var(--uq-purple); background: transparent; }
+  .btn-secondary:hover { background: var(--uq-tint); }
+  .btn-ghost { color: var(--body); border-color: var(--line-strong); background: #fff; }
+  .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* ---------- Upcoming events ---------- */
+  .upcoming-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .event-card { padding: 22px; display: flex; flex-direction: column; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .event-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+  .event-head { display: flex; gap: 14px; align-items: flex-start; }
+  .event-date {
+    flex: none; width: 62px; border-radius: var(--radius-sm); overflow: hidden;
+    border: 1px solid var(--line); text-align: center; background: var(--uq-tint);
+  }
+  .event-date b { display: block; background: var(--uq-purple); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 0; }
+  .event-date span { display: block; color: var(--uq-purple); font-size: 17px; font-weight: 800; letter-spacing: -0.02em; padding: 6px 0 7px; line-height: 1.1; }
+  .event-card h3 { color: var(--ink); font-size: 17px; line-height: 1.3; font-weight: 800; }
+  .event-card .event-sub { color: var(--uq-purple); font-size: 13px; font-weight: 700; margin-top: 3px; }
+  .event-card > p { color: var(--body); font-size: 14px; margin-top: 13px; }
+  .event-card .meta { color: var(--muted); font-weight: 600; font-size: 12.5px; margin-top: 10px; }
+  .deadline-flag {
+    margin-top: 13px; padding: 10px 13px; border-radius: var(--radius-sm);
+    background: #fdf6e6; border: 1px solid #ecd9ab; color: #7a5410; font-size: 13px; font-weight: 600;
+  }
+  .deadline-flag b { color: #5c3e0a; font-weight: 800; }
+  .event-card .links { margin-top: auto; padding-top: 15px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 34px 0; scroll-margin-top: 76px; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 18px; flex-wrap: wrap; }
+  h2 { color: var(--ink); font-size: clamp(21px, 2.6vw, 27px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 800; }
+  .section-kicker { color: var(--uq-purple); font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; margin-bottom: 6px; }
+  .section-intro { max-width: 560px; color: var(--muted); font-size: 14px; }
+
+  /* ---------- Featured story ---------- */
+  .featured { overflow: hidden; }
+  .featured-flag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--uq-purple); color: #fff;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 7px 14px; border-radius: 999px;
+  }
+  .featured-flag::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: #ffd44d; }
+  .featured-body { padding: 24px 26px 26px; }
+  .featured-body h3 { margin-top: 14px; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.03em; font-weight: 800; }
+  .featured-body p { color: var(--body); font-size: 15.5px; margin-top: 12px; max-width: 760px; }
+  .featured-meta { margin-top: 12px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .featured-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .featured-media img { aspect-ratio: 21 / 9; }
+  @media (max-width: 640px) { .featured-media img { aspect-ratio: 16 / 9; } }
+
+  .video-frame { position: relative; aspect-ratio: 16 / 9; background: #0d0f12; }
+  .video-frame iframe, .video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+
+  /* ---------- Feed ---------- */
+  .feed-layout { display: grid; grid-template-columns: minmax(0, 1fr) 322px; gap: 24px; align-items: start; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .chip {
+    font: inherit; cursor: pointer;
+    border: 1px solid var(--line-strong); background: #fff; color: var(--body);
+    border-radius: 999px; padding: 7px 15px; font-size: 13px; font-weight: 600;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .chip:hover { border-color: var(--ink); color: var(--ink); }
+  .chip.active { background: var(--uq-purple); border-color: var(--uq-purple); color: #fff; }
+
+  .feed { display: flex; flex-direction: column; gap: 14px; }
+  .post { overflow: hidden; }
+  .post[hidden] { display: none; }
+  .post-head { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px 0; }
+  .post-byline { min-width: 0; padding-left: 11px; border-left: 3px solid var(--uq-purple); }
+  .post-byline strong { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .post-byline span { display: block; font-size: 12.5px; color: var(--muted); }
+  .post-byline time { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .post-tag {
+    margin-left: auto; flex: none; align-self: center;
+    background: var(--uq-tint); color: var(--uq-purple);
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+  }
+  .post-body { padding: 14px 18px 16px; }
+  .post-body h3 { font-size: 18.5px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); }
+  .post-body p { color: var(--body); font-size: 14.5px; margin-top: 9px; }
+  .post-body p + p { margin-top: 10px; }
+  .post-body ul.post-points { margin-top: 10px; }
+  .post-points li { position: relative; padding-left: 17px; color: var(--body); font-size: 14px; margin-top: 5px; }
+  .post-points li::before { content: ""; position: absolute; left: 3px; top: 9px; width: 5px; height: 5px; border-radius: 999px; background: var(--uq-purple); }
+
+  .post-media { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #efeeea; }
+  .post-media.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; }
+  .post-media figure { margin: 0; background: #efeeea; }
+  .post-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; cursor: zoom-in; }
+  .post-media figcaption { padding: 9px 14px 12px; font-size: 12px; color: var(--muted); background: var(--paper); line-height: 1.5; }
+  .media-note { padding: 12px 16px; font-size: 12.5px; color: var(--muted); background: var(--paper); border-top: 1px solid var(--line); }
+
+  .post-actions { display: flex; border-top: 1px solid var(--line); }
+  .post-actions a {
+    flex: 1; text-align: center; padding: 11px 8px;
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    border-right: 1px solid var(--line);
+  }
+  .post-actions a:last-child { border-right: 0; }
+  .post-actions a:hover { background: var(--surface); color: var(--uq-purple); text-decoration: none; }
+
+  .feed-empty { padding: 26px 18px; text-align: center; color: var(--muted); font-size: 14px; }
+
+  /* ---------- Right rail ---------- */
+  .rail { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 76px; }
+  .rail-card { padding: 18px; }
+  .rail-card h3 { font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .rail-profile { text-align: center; padding: 22px 18px; }
+  .rail-profile .avatar { width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 12px; overflow: hidden; border: 3px solid var(--paper); box-shadow: var(--hairline); background: var(--uq-tint); }
+  .rail-profile .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .rail-profile strong { display: block; font-size: 17px; font-weight: 800; color: var(--ink); }
+  .rail-profile span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .rail-links li + li { margin-top: 9px; }
+  .rail-links a { font-size: 13.5px; font-weight: 600; color: var(--body); display: flex; gap: 8px; }
+  .rail-links a:hover { color: var(--uq-purple); }
+  .rail-links a::before { content: "›"; color: var(--uq-purple); font-weight: 800; }
+  .rail-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* ---------- Badges & tags ---------- */
+  .badge { display: inline-flex; border-radius: 999px; padding: 5px 11px; background: var(--uq-tint); color: var(--uq-purple); font-size: 12px; font-weight: 700; }
+  .tag { display: inline-flex; align-self: flex-start; border-radius: 999px; padding: 4px 10px; background: var(--uq-tint); color: var(--uq-purple); font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) 320px; gap: 20px; align-items: start; }
+  .about-card { padding: 26px; }
+  .about-card p { color: var(--body); font-size: 15px; margin-bottom: 13px; }
+  .about-card p:last-child { margin-bottom: 0; }
+  .profile-card { padding: 20px; text-align: center; }
+  .profile-photo { border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 1; background: var(--uq-tint); display: block; }
+  .profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .profile-card h3 { margin-top: 14px; color: var(--ink); font-size: 18px; font-weight: 800; }
+  .profile-card p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  /* ---------- Cards grid (workshops) ---------- */
+  .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .card { padding: 20px; display: flex; flex-direction: column; transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+  .card h3 { margin-top: 11px; color: var(--ink); font-size: 16.5px; line-height: 1.35; font-weight: 700; }
+  .card p { color: var(--body); font-size: 14px; margin-top: 8px; }
+  .card .meta { color: var(--muted); font-weight: 600; font-size: 12.5px; margin-top: 10px; }
+  .card .links { margin-top: auto; padding-top: 13px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .card .link { font-size: 13px; }
+
+  /* ---------- Research ---------- */
+  .research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .research-card {
+    appearance: none; text-align: left; cursor: pointer; font: inherit;
+    border: 1px solid var(--line); background: #fff; border-radius: var(--radius); padding: 20px;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    position: relative; box-shadow: var(--hairline);
+  }
+  .research-card::before {
+    content: ""; position: absolute; left: 20px; top: 20px;
+    width: 26px; height: 3px; border-radius: 2px; background: var(--uq-purple);
+    opacity: 0.4; transition: opacity .2s ease, width .2s ease;
+  }
+  .research-card:hover, .research-card.active { transform: translateY(-2px); border-color: rgba(81,36,122,0.5); box-shadow: var(--shadow); }
+  .research-card:hover::before, .research-card.active::before { opacity: 1; width: 42px; }
+  .research-card h3 { color: var(--ink); font-size: 16.5px; line-height: 1.35; margin: 16px 0 8px; font-weight: 700; }
+  .research-card p { color: var(--body); font-size: 14px; }
+  .research-card .open-hint { margin-top: 12px; color: var(--uq-purple); font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .research-detail { display: none; margin-top: 18px; padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); animation: rise .24s ease-out; }
+  .research-detail.active { display: block; }
+  .detail-copy h3 { color: var(--ink); font-size: 22px; line-height: 1.2; font-weight: 800; }
+  .detail-copy > p { color: var(--body); margin-top: 12px; font-size: 15px; }
+  .detail-copy ul { margin: 14px 0 0 18px; color: var(--body); font-size: 14px; list-style: disc; }
+  .detail-copy li { margin-bottom: 6px; }
+
+  .figure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+  .figure-grid.cols-1 { grid-template-columns: 1fr; }
+  .figure-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .paper-figure { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; transition: transform .18s ease, box-shadow .18s ease; }
+  .paper-figure:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .paper-figure img { width: 100%; max-height: 400px; object-fit: contain; border-radius: 6px; background: white; cursor: zoom-in; }
+  .caption { color: var(--muted); font-size: 12px; line-height: 1.55; margin-top: 10px; }
+  .caption strong { color: var(--ink); font-weight: 700; }
+
+  .theme-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+  .theme-pill { border: 1px solid var(--line); background: white; border-radius: var(--radius); padding: 16px; color: var(--body); font-size: 13px; box-shadow: var(--hairline); }
+  .theme-pill strong { color: var(--ink); display: block; margin-bottom: 4px; font-weight: 700; }
+
+  /* ---------- Publications ---------- */
+  .pub-panel { padding: 8px 24px 24px; }
+  .pub-group-head { border-top: 1px solid var(--line); padding: 22px 0 0; }
+  .pub-group-head:first-child { border-top: 0; }
+  .pub-group-head h3 { font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .pub-group-head p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .pub-group-head + .pub-item { border-top: 0; padding-top: 16px; }
+  .pub-item { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 18px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .pub-item:first-child { border-top: 0; }
+  .pub-mark {
+    width: 58px; height: 58px; border-radius: var(--radius-sm);
+    background: var(--uq-tint); color: var(--uq-purple);
+    display: grid; place-items: center; text-align: center;
+    font-size: 12px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; padding: 4px;
+  }
+  .pub-item h3 { font-size: 17px; line-height: 1.35; font-weight: 700; color: var(--ink); }
+  .pub-venue { font-size: 13.5px; color: var(--uq-purple); font-weight: 700; margin-top: 4px; }
+  .pub-authors { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .pub-authors b { color: var(--body); font-weight: 700; }
+  .pub-item p.pub-note { font-size: 14px; color: var(--body); margin-top: 9px; }
+  .pub-status { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #1a6b3c; }
+  .pub-status::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: #1a6b3c; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .gallery-item { display: block; overflow: hidden; cursor: pointer; padding: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--hairline); transition: transform .2s ease, box-shadow .2s ease; }
+  .gallery-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .gallery-thumb { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--uq-tint); }
+  .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .42s ease; }
+  .gallery-item:hover img { transform: scale(1.04); }
+  .gallery-caption { padding: 11px 13px 13px; color: var(--body); font-size: 12.5px; line-height: 1.5; }
+
+  .lightbox { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 34px; background: rgba(15, 17, 21, 0.93); cursor: zoom-out; }
+  .lightbox.active { display: grid; }
+  .lightbox img { max-width: min(1160px, 92vw); max-height: 78vh; object-fit: contain; background: white; border-radius: 12px; box-shadow: 0 24px 80px rgba(0,0,0,.5); }
+  .lightbox p { color: white; max-width: 900px; text-align: center; margin-top: 14px; font-size: 14px; }
+  .lightbox button { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1); color: white; font-size: 22px; cursor: pointer; }
+
+  /* ---------- Team ---------- */
+  .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .team-card { padding: 20px; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .team-card:hover { transform: translateY(-2px); border-color: var(--uq-purple); box-shadow: var(--shadow); }
+  .team-photo { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; background: var(--uq-tint); margin-bottom: 13px; border: 1px solid var(--line); }
+  .team-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .team-name { color: var(--ink); font-size: 16.5px; font-weight: 800; }
+  .team-role { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .team-keywords { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+  .team-keywords .badge { font-size: 11px; padding: 4px 9px; }
+  .team-bio { color: var(--body); font-size: 13.5px; margin-top: 12px; line-height: 1.55; }
+  .team-card .link { margin-top: auto; padding-top: 13px; font-size: 13px; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .contact-card { padding: 20px; }
+  .contact-card h3 { color: var(--ink); font-size: 14.5px; margin-bottom: 8px; font-weight: 800; }
+  .contact-card p, .contact-card a { color: var(--body); font-size: 14px; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--paper); color: var(--muted); padding: 28px 0; text-align: center; font-size: 13px; border-top: 1px solid var(--line); }
+  footer strong { color: var(--ink); }
+  footer a { color: var(--uq-purple); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1040px) {
+    .feed-layout { grid-template-columns: 1fr; }
+    .rail { position: static; }
+    .research-grid, .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .figure-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 920px) {
+    nav { flex-direction: column; align-items: flex-start; gap: 4px; padding-bottom: 8px; }
+    .nav-links { justify-content: flex-start; }
+    .nav-links a { padding: 6px 10px 8px; }
+    .about-grid, .cards-grid, .team-grid, .contact-grid, .theme-strip { grid-template-columns: 1fr 1fr; }
+    .upcoming-grid { grid-template-columns: 1fr; }
+    .figure-grid, .figure-grid.cols-3 { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .cover-band { height: 165px; }
+    .identity { margin-top: -44px; }
+    .identity-card { padding: 20px 18px 18px; }
+    .cards-grid, .research-grid, .gallery-grid, .team-grid, .contact-grid, .theme-strip, .upcoming-grid { grid-template-columns: 1fr; }
+    .post-media.grid-2 { grid-template-columns: 1fr; }
+    .pub-item { grid-template-columns: 1fr; gap: 12px; }
+    .research-detail, .about-card, .featured-body { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header>
+  <div class="container">
+    <nav aria-label="Primary navigation">
+      <a class="logo" href="#top" aria-label="AI-enabled Cyber Forensics Lab home">
+        <span class="logo-text">AI-enabled Cyber Forensics Lab
+          <small>University of Queensland</small>
+        </span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#newsroom">Newsroom</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#workshops">Workshops</a></li>
+        <li id="galleryNav"><a href="#gallery">Gallery</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================= COVER / IDENTITY ============================= -->
+<div id="top">
+  <div class="cover-band" aria-hidden="true"></div>
+  <div class="container">
+    <div class="identity">
+      <div class="panel identity-card">
+        <h1>AI-enabled Cyber Forensics Lab</h1>
+        <p class="headline">Detection you can <em>defend</em>. Explanations you can <em>act on</em>. Research across deepfake detection, multimodal misinformation, audio forensics, and AI security.</p>
+        <p class="locus">The University of Queensland &middot; School of Electrical Engineering and Computer Science &middot; Brisbane, Australia</p>
+        <div class="identity-actions">
+          <a class="btn btn-primary" href="#newsroom">Read the newsroom</a>
+          <a class="btn btn-secondary" href="#research">Explore research</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= FEATURED STORY ============================= -->
+<section id="newsroom" style="padding-top:8px;">
+  <div class="container">
+    <article class="panel featured">
+      <!-- Featured photo: drop it in at images/IMPACT1.jpg (hidden until the file exists) -->
+      <figure class="post-media featured-media" data-optional-media style="border-top:0;">
+        <img src="images/IMPACT1.jpg" alt="IMPACT 2026 workshop at ACM Multimedia 2026, Rio de Janeiro" />
+      </figure>
+      <div class="featured-body">
+        <span class="featured-flag">Featured &middot; ACM Multimedia 2026</span>
+        <h3>IMPACT 2026 brings persuasion-aware misinformation research to ACM Multimedia in Rio de Janeiro</h3>
+        <p>Our lab co-organised <strong>IMPACT: Impact-aware Multimodal Persuasive Analysis and Contextual Trust</strong>, a full-day workshop held on 10 November 2026 as part of ACM Multimedia 2026 in Rio de Janeiro, Brazil. The workshop asked how multimedia misinformation is built to persuade, and what detection, provenance and verification need to look like once content is optimised for impact rather than simply manipulated.</p>
+        <p>The programme featured four keynotes from Mohan Kankanhalli (National University of Singapore), Vivek K. Singh (Rutgers University), Abdulmotaleb El Saddik (University of Ottawa) and Siwei Lyu (University at Buffalo).</p>
+        <p class="featured-meta">ACM Multimedia 2026 &middot; Rio de Janeiro, Brazil &middot; 10 November 2026</p>
+        <div class="featured-actions">
+          <a class="btn btn-primary" href="https://impact-initiative.github.io/" target="_blank" rel="noopener">Workshop website &rarr;</a>
+          <a class="btn btn-secondary" href="#publications">Our IMPACT papers &rarr;</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== FEED ===== -->
+<section id="feed" style="padding-top:20px;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Newsroom</div>
+        <h2>Latest updates from the lab</h2>
+      </div>
+    </div>
+
+    <div class="feed-layout">
+      <!-- ===== MAIN FEED ===== -->
+      <div>
+        <div class="chips" role="group" aria-label="Filter newsroom posts">
+          <button type="button" class="chip active" data-filter="all">All updates</button>
+          <button type="button" class="chip" data-filter="media">In the media</button>
+          <button type="button" class="chip" data-filter="keynote">Keynotes &amp; talks</button>
+          <button type="button" class="chip" data-filter="publication">Publications</button>
+          <button type="button" class="chip" data-filter="event">Events</button>
+        </div>
+
+        <div class="feed" id="feedList">
+
+          <!-- POST: SDLT 2026
+               Photos: images/SDLT1.jpg and images/SDLT2.jpg (each hides until the file exists) -->
+          <article class="panel post" data-cat="event">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>Dr Priyanka Singh &amp; Gagandeep Singh</strong>
+                <span>General Chair &middot; Event coordination &middot; SDLT 2026</span>
+                <time datetime="2026-11-19">19&ndash;20 November 2026</time>
+              </div>
+              <span class="post-tag">SDLT 2026</span>
+            </div>
+            <div class="post-body">
+              <h3>UQ hosts the 10th Symposium on Distributed Ledger Technology</h3>
+              <p>The tenth edition of SDLT came to UQ St Lucia on 19&ndash;20 November 2026, held in the Hawken Engineering Building and co-located with our Forensic Readiness Workshop the day before. Dr Priyanka Singh served as General Chair alongside Salil Kanhere (UNSW) and Shantanu Pal (Deakin University), with the lab coordinating the event on the ground.</p>
+              <p>Over two days, researchers, industry and policymakers worked through consensus and scalability, smart contracts, blockchain forensics and threat intelligence, decentralised identity and post-quantum ledgers. Accepted papers appear in Springer&rsquo;s CCIS series.</p>
+              <ul class="post-points">
+                <li><strong>Rajat Subhra Chakraborty</strong> (IIT Kharagpur) on blockchain for semiconductor supply-chain trust</li>
+                <li><strong>Dennis Desmond</strong> (RAVINN) on distributed ledgers as an evidence layer for AI-era cyber security</li>
+                <li><strong>Surya Nepal</strong> (CSIRO) on distributed trust for AI, quantum and 6G systems</li>
+                <li><strong>John Flood</strong> (Griffith University) on blockchain, trust, identity and society</li>
+              </ul>
+            </div>
+            <div class="post-media grid-2">
+              <figure data-optional-media>
+                <img src="images/SDLT1.jpg" alt="Keynote session at the 10th Symposium on Distributed Ledger Technology, UQ St Lucia" loading="lazy" />
+                <figcaption>SDLT 2026 &middot; UQ St Lucia &middot; November 2026</figcaption>
+              </figure>
+              <figure data-optional-media>
+                <img src="images/SDLT2.jpg" alt="Speakers and participants at SDLT 2026" loading="lazy" />
+                <figcaption>Speakers and participants &middot; SDLT 2026</figcaption>
+              </figure>
+            </div>
+            <div class="post-actions">
+              <a href="https://symposium-dlt.org/10th/" target="_blank" rel="noopener">Symposium website &rarr;</a>
+              <a href="#workshops">Related workshops &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: Forensic Readiness Workshop
+               Photos: images/Forensic1.jpg and images/Forensic2.jpg -->
+          <article class="panel post" data-cat="event">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>AI-enabled Cyber Forensics Lab</strong>
+                <span>UQ Cyber Research Centre &middot; One-day workshop</span>
+                <time datetime="2026-11-18">18 November 2026</time>
+              </div>
+              <span class="post-tag">Workshop</span>
+            </div>
+            <div class="post-body">
+              <h3>Next Generation Forensic Readiness for Building Trust in Social Communications</h3>
+              <p>Ahead of SDLT, we ran a one-day workshop at the Hawken Engineering Building, led by Dr Priyanka Singh and coordinated by Gagandeep Singh. Talks, hands-on learning and project demonstrations were organised in three themes: digital forensics and investigative readiness; misinformation, AI verification and trustworthy communications; and cyber resilience, compliance and threat detection.</p>
+              <p>Mike Cohen (Rapid7) opened with a keynote on forensic readiness through endpoint agents, and Prof. Parag Rughani (National Forensic Sciences University, India) led a two-part hands-on digital forensics session. Dr Anne Kruger (UQ) spoke on credibility signalling, Matt Walker (CyberAgile) presented a tamper-evident architecture for small healthcare providers, and Prof. Rajat Subhra Chakraborty (IIT Kharagpur) and Anurag Dutta gave a talk with a live demo on visual techniques for malware and network traffic detection.</p>
+              <ul class="post-points">
+                <li><strong>Student demo:</strong> V8 heap analysis for malware detection (Jack Holman and Noah Trevena)</li>
+                <li><strong>AEA Ignite showcase:</strong> APMM, Authentication and Provenance of Manipulated Multi-Media (Gagandeep Singh, Samudi Amarasinghe and Lukas Zhang), covering multimedia authentication, evidence-based misinformation detection and graph-based analysis</li>
+              </ul>
+            </div>
+            <div class="post-media grid-2">
+              <figure data-optional-media>
+                <img src="images/Forensic1.jpg" alt="Keynote at the Next Generation Forensic Readiness workshop, Hawken Engineering Building, UQ" loading="lazy" />
+                <figcaption>Forensic Readiness Workshop &middot; Hawken Engineering Building &middot; 18 November 2026</figcaption>
+              </figure>
+              <figure data-optional-media>
+                <img src="images/Forensic2.jpg" alt="Speakers, organisers and participants at the Forensic Readiness workshop" loading="lazy" />
+                <figcaption>Speakers, organisers and participants &middot; 18 November 2026</figcaption>
+              </figure>
+            </div>
+            <div class="post-actions">
+              <a href="https://impact-initiative.github.io/Forensic-Readiness/" target="_blank" rel="noopener">Workshop site &rarr;</a>
+              <a href="#detail-multimodal" data-open-area="multimodal">Our misinformation research &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: IMPACT 2026 @ ACM MM, Rio
+               Photos: images/IMPACT1.jpg (also used as the featured image) and images/IMPACT2.jpg -->
+          <article class="panel post" data-cat="event">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>IMPACT 2026 Organising Committee</strong>
+                <span>ACM Multimedia 2026 &middot; Rio de Janeiro, Brazil</span>
+                <time datetime="2026-11-10">10 November 2026</time>
+              </div>
+              <span class="post-tag">ACM MM 2026</span>
+            </div>
+            <div class="post-body">
+              <h3>IMPACT 2026 workshop held at ACM Multimedia in Rio de Janeiro</h3>
+              <p>IMPACT ran as a full-day workshop at ACM Multimedia 2026, organised by Dr Priyanka Singh, Prof. Xue Li (UQ), Prof. Pradeep K. Atrey (University at Albany, SUNY) and Gagandeep Singh. Of ten submissions, nine went to full review and eight were accepted, four of them from our lab.</p>
+              <p>Four keynotes framed the day: Mohan Kankanhalli (NUS), Vivek K. Singh (Rutgers), Abdulmotaleb El Saddik (University of Ottawa) and Siwei Lyu (University at Buffalo). A dedicated session presented the T-IMPACT Challenge, built on our severity-aware benchmark for contextual image&ndash;text manipulation.</p>
+            </div>
+            <div class="post-media grid-2">
+              <figure data-optional-media>
+                <img src="images/IMPACT1.jpg" alt="IMPACT 2026 workshop session at ACM Multimedia 2026, Rio de Janeiro" loading="lazy" />
+                <figcaption>IMPACT 2026 &middot; ACM Multimedia &middot; Rio de Janeiro</figcaption>
+              </figure>
+              <figure data-optional-media>
+                <img src="images/IMPACT2.jpg" alt="Speakers and attendees at the IMPACT 2026 workshop" loading="lazy" />
+                <figcaption>Keynotes and paper sessions &middot; 10 November 2026</figcaption>
+              </figure>
+              <figure data-optional-media>
+                <img src="images/IMPACT3.jpg" alt="Organisers and speakers with the IMPACT 2026 banner, Rio de Janeiro" loading="lazy" />
+                <figcaption>Organisers and speakers &middot; IMPACT 2026</figcaption>
+              </figure>
+              <figure data-optional-media>
+                <img src="images/IMPACT4.jpg" alt="Presentation during the IMPACT 2026 workshop" loading="lazy" />
+                <figcaption>Paper presentation &middot; IMPACT 2026</figcaption>
+              </figure>
+            </div>
+            <div class="post-actions">
+              <a href="https://impact-initiative.github.io/" target="_blank" rel="noopener">Workshop website &rarr;</a>
+              <a href="#publications">Our IMPACT papers &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: ABC News AI-generated FIFO influencer investigation -->
+          <article class="panel post" data-cat="media">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>Dr Priyanka Singh</strong>
+                <span>UQ Cyber Forensics Lab &middot; Independent expert analysis</span>
+                <time datetime="2026-09-24">24 September 2026</time>
+              </div>
+              <span class="post-tag">ABC News</span>
+            </div>
+            <div class="post-body">
+              <h3>ABC investigation draws on UQ expertise to verify an AI-generated FIFO influencer</h3>
+              <p>An ABC News investigation into the online persona &ldquo;Bindi Raye&rdquo; found that the apparent FIFO worker was a generative-AI fabrication. The ABC independently sought analysis from the University of Queensland&rsquo;s Cyber Forensics Lab to examine telltale signs across the account&rsquo;s images and videos.</p>
+              <p>Dr Priyanka Singh highlighted lip-sync mismatches, frame-to-frame inconsistencies and unrealistic shadows among the indicators of synthetic generation. The story examines the growing difficulty of recognising fabricated online identities as generative AI becomes more accessible and convincing.</p>
+            </div>
+            <div class="post-actions">
+              <a href="https://www.abc.net.au/news/2026-09-24/ai-women-fifo-worker-adult-content/107158248" target="_blank" rel="noopener">Read ABC story &rarr;</a>
+              <a href="#detail-deepfake" data-open-area="deepfake">Our deepfake research &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: CySEA Academic Workshop -->
+          <article class="panel post" data-cat="event">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>Dr Priyanka Singh &amp; Professor David Ross</strong>
+                <span>University of Queensland &middot; CySEA Academic Workshop</span>
+                <time datetime="2026-09-23">23 September 2026</time>
+              </div>
+              <span class="post-tag">CySEA</span>
+            </div>
+            <div class="post-body">
+              <h3>UQ joins the CySEA Academic Workshop with cyber security educators and researchers from across Australia</h3>
+              <p>Dr Priyanka Singh and Professor David Ross represented the University of Queensland at the Cyber Security Education Australia (CySEA) Academic Workshop, joining colleagues from Adelaide University, ANU, Griffith, Macquarie, RMIT, the University of Canberra, UNSW and UNSW Canberra.</p>
+              <p>The workshop brought the academic cyber security community together for a day of discussion, connection and exchange, with participants encouraged to continue the conversations and develop new collaborations across institutions.</p>
+            </div>
+            <figure class="post-media" data-optional-media>
+              <img src="images/cysea.jpg" alt="Participants at the CySEA Academic Workshop, including representatives from universities across Australia" loading="lazy" />
+              <figcaption>CySEA Academic Workshop &middot; 23 September 2026</figcaption>
+            </figure>
+            <div class="post-actions">
+              <a href="https://www.cysea.org.au/" target="_blank" rel="noopener">CySEA website &rarr;</a>
+              <a href="#gallery">View lab gallery &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: A Current Affair -->
+          <article class="panel post" data-cat="media">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>Dr Priyanka Singh</strong>
+                <span>Senior Lecturer in Cyber Security &middot; UQ</span>
+                <time datetime="2026-08-26">26 August 2026</time>
+              </div>
+              <span class="post-tag">A Current Affair</span>
+            </div>
+            <div class="post-body">
+              <h3>Expertise in cybersecurity and digital forensics featured nationally on A Current Affair</h3>
+              <p>In a story examining the growing threat of AI-enabled romance scams, Priyanka analysed a deepfake video used to deceive an Australian victim, identifying subtle &mdash; and not so subtle &mdash; digital distortions that exposed the fraud.</p>
+              <p>Her insights highlighted the increasing sophistication of deepfake technology and reinforced the critical role of cybersecurity research in helping individuals recognise and protect themselves against emerging online threats.</p>
+            </div>
+            <div class="post-actions">
+              <a href="https://www.nine.com.au/australia-news/a-current-affair/michael-thought-he-d-found-his-soulmate-then-came-a-cruel-twist-20260826-p60rw0.html" target="_blank" rel="noopener">Read article &rarr;</a>
+              <a href="https://www.youtube.com/watch?v=ncDp5sLzI68&amp;t=2s" target="_blank" rel="noopener">Watch segment &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: APVRS keynote -->
+          <article class="panel post" data-cat="keynote">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>Dr Priyanka Singh</strong>
+                <span>Invited keynote speaker</span>
+                <time datetime="2026-08-28">28&ndash;30 August 2026</time>
+              </div>
+              <span class="post-tag">APVRS 2026</span>
+            </div>
+            <div class="post-body">
+              <h3>Keynote: Australian Society of Ophthalmologists Cybersecurity Panel &mdash; &ldquo;Let&rsquo;s Go Phishing!&rdquo;</h3>
+              <p>Invited as a keynote speaker in the <strong>Australian Society of Ophthalmologists Cybersecurity Panel &mdash; Let&rsquo;s Go Phishing!</strong>, held as part of <strong>&lsquo;Where Retina Meets the Reef&rsquo;</strong>, the 19th Annual Asia-Pacific Vitreo-retina Society (APVRS) Congress on the Gold Coast, Australia, 28&ndash;30 August 2026.</p>
+              <p>The session brought cyber security research directly to clinicians, covering phishing and social engineering against medical practices, the security of patient data and connected clinical devices, and how AI-generated content is changing the threat landscape for healthcare providers.</p>
+            </div>
+
+            <figure class="post-media" data-optional-media>
+              <img src="images/apvrstalk.jpg" alt="Dr Priyanka Singh with speakers and delegates at the 19th Asia-Pacific Vitreo-retina Society Congress, Gold Coast" loading="lazy" />
+              <figcaption>Dr Priyanka Singh (second from right) at the 19th Asia-Pacific Vitreo-retina Society Congress &middot; Gold Coast &middot; August 2026</figcaption>
+            </figure>
+
+            <div class="post-actions">
+              <a href="https://2026.apvrs.org/program-schedule/?code=1054" target="_blank" rel="noopener">Session in the programme &rarr;</a>
+              <a href="#detail-llmsafety" data-open-area="llmsafety">Our phishing &amp; LLM misuse research &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: Governing for Trust feedback forum -->
+          <article class="panel post" data-cat="event">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>AI-enabled Cyber Forensics Lab</strong>
+                <span>UQ Cyber with ICRIER &middot; AICCTP</span>
+                <time datetime="2026-07-30">30 July 2026</time>
+              </div>
+              <span class="post-tag">Feedback forum</span>
+            </div>
+            <div class="post-body">
+              <h3>Governing for Trust: DPI expert feedback forum concludes at UQ Brisbane City</h3>
+              <p>The culminating expert feedback forum for the DFAT-funded Australia&ndash;India digital public infrastructure project. The lab closed out its AICCTP work with <strong>Governing for Trust</strong>, a full-day forum held at UQ Brisbane City in partnership with ICRIER, convening experts across government, healthcare, industry and academia &mdash; policymakers, clinicians, technologists and researchers &mdash; to stress-test the draft India and Australia comparative report before final publication.</p>
+              <p>Four keynote addresses opened the day, followed by presentation of the draft report and a ninety-minute structured panel working through accessibility and inclusivity, efficiency, and security, privacy and trust. Lightning talks closed the programme. Feedback gathered on the day is now being incorporated into the final report.</p>
+            </div>
+
+            <div class="post-media grid-2">
+              <figure>
+                <img src="images/IMG_6233.jpg" alt="Governing for Trust digital public infrastructure forum at UQ Brisbane City, 30 July 2026" loading="lazy" />
+                <figcaption>Governing for Trust forum &middot; UQ Brisbane City &middot; 30 July 2026</figcaption>
+              </figure>
+              <figure>
+                <img src="images/IMG_6234.jpg" alt="Speakers and participants at the Governing for Trust forum, 30 July 2026" loading="lazy" />
+                <figcaption>Speakers and participants &middot; Governing for Trust &middot; 30 July 2026</figcaption>
+              </figure>
+            </div>
+
+            <figure class="post-media" data-optional-media>
+              <img src="images/IMG_6183.jpg" alt="Structured feedback discussion panel session at the Governing for Trust forum, UQ Brisbane City" loading="lazy" />
+              <figcaption>Structured Feedback Discussion panel &middot; accessibility and inclusivity, efficiency, and security, privacy and trust &middot; 30 July 2026</figcaption>
+            </figure>
+
+            <!-- Panel video snippet.
+                 Drop your cut file in at: videos/governing-for-trust-panel.mp4
+                 Until that file exists, the player hides itself and the poster still shows. -->
+            <figure class="post-media" style="border-bottom:0;">
+              <div class="video-frame">
+                <video
+                  controls preload="metadata" playsinline
+                  poster="images/IMG_6183.jpg"
+                  data-optional-video
+                  data-fallback="#gftVideoFallback"
+                  aria-label="Panel discussion snippet from the Governing for Trust forum">
+                  <source src="videos/governing-for-trust-panel.mp4" type="video/mp4" />
+                  <source src="videos/governing-for-trust-panel.webm" type="video/webm" />
+                </video>
+              </div>
+              <figcaption>Snippet from the structured feedback panel discussion &middot; Governing for Trust &middot; 30 July 2026</figcaption>
+            </figure>
+            <p class="media-note" id="gftVideoFallback" hidden>Panel video snippet coming soon.</p>
+
+            <div class="post-actions">
+              <a href="https://impact-initiative.github.io/aicctp-dpi/" target="_blank" rel="noopener">Conference site &rarr;</a>
+              <a href="#workshops">Related workshops &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: CVPR recording -->
+          <article class="panel post" data-cat="event">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>PP-MisDet Workshop</strong>
+                <span>CVPR 2026 &middot; Denver, USA</span>
+                <time datetime="2026-06">CVPR 2026</time>
+              </div>
+              <span class="post-tag">Recording</span>
+            </div>
+            <div class="post-body">
+              <h3>CVPR 2026 workshop recording now available</h3>
+              <p>The full recording of <strong>PP-MisDet: From Perception to Persuasion &mdash; Challenges and Advances in Misinformation Detection in Society</strong> is now available on the CVPR 2026 virtual site, covering multimodal misinformation, falsified visual evidence, trustworthy evaluation and high-stakes societal impact.</p>
+            </div>
+            <div class="post-actions">
+              <a href="https://cvpr.thecvf.com/virtual/2026/workshop/36100" target="_blank" rel="noopener">Watch the recording &rarr;</a>
+              <a href="https://eecs.uq.edu.au/CVPR2026" target="_blank" rel="noopener">Workshop page &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: Accepted papers roundup -->
+          <article class="panel post" data-cat="publication">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>AI-enabled Cyber Forensics Lab</strong>
+                <span>Research team</span>
+                <time datetime="2026-09">Recently accepted</time>
+              </div>
+              <span class="post-tag">Accepted</span>
+            </div>
+            <div class="post-body">
+              <h3>Recent paper acceptances across the research team</h3>
+              <p>Congratulations to everyone involved. Recent acceptances span multimodal misinformation, digital forensics tooling, dataset fairness, machine unlearning and LLM privacy:</p>
+              <ul class="post-points">
+                <li><strong>IMPACT 2026 @ ACM Multimedia</strong> &mdash; four accepted workshop papers: <em>Adaptive Dual-Channel Diffusion of Disinformation and Correction with LLM-Calibrated Influence on Networks</em>; <em>D-SECURE: Dual-Source Evidence Combination for Unified Reasoning in Misinformation Detection</em>; <em>T-IMPACT: A Severity-Aware Benchmark for Contextual Image&ndash;Text Manipulation</em>; and <em>ExactUMM: Exact Task and Data Unlearning via Model Merging</em>.</li>
+                <li><strong>DFRWS APAC 2026</strong> &mdash; <em>Extending Detection Engineering to Digital Forensics: The Velociraptor Unified Detection-Forensics Methodology</em>, in <em>Forensic Science International: Digital Investigation</em>.</li>
+                <li><strong>Scientific Reports (Nature Portfolio)</strong> &mdash; <em>Bias quantification across demographic, visual-condition, and generalization axes in facial emotion recognition datasets</em>.</li>
+                <li><strong>Information Sciences (Elsevier)</strong> &mdash; <em>Association Attacks: Understanding Privacy Threats in Large Language Models</em>.</li>
+              </ul>
+            </div>
+            <div class="post-actions">
+              <a href="#publications">See full details &rarr;</a>
+              <a href="#team">Meet the team &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: ICC 2026 -->
+          <article class="panel post" data-cat="event">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>UQ Cyber</strong>
+                <span>with AUSCERT</span>
+                <time datetime="2026-05-18">18&ndash;21 May 2026</time>
+              </div>
+              <span class="post-tag">ICC 2026</span>
+            </div>
+            <div class="post-body">
+              <h3>UQ Cyber and AUSCERT to host the International Cybersecurity Challenge</h3>
+              <p>The 2026 International Cybersecurity Challenge will be held on the Gold Coast from 18&ndash;21 May, bringing global cyber talent to Australia.</p>
+            </div>
+            <div class="post-actions">
+              <a href="https://www.cyber.uq.edu.au/event/1536/international-cybersecurity-challenge-2026" target="_blank" rel="noopener">Event page &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: ABC News Hour -->
+          <article class="panel post" data-cat="media">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>Dr Priyanka Singh</strong>
+                <span>UQ Cyber Research Centre</span>
+                <time datetime="2026-05">May 2026</time>
+              </div>
+              <span class="post-tag">ABC News Hour</span>
+            </div>
+            <div class="post-body">
+              <h3>ABC News Hour commentary on the Canvas data breach</h3>
+              <p>Dr Singh discussed the global Canvas breach affecting education institutions and the importance of calm, evidence-based public cyber security communication.</p>
+            </div>
+          </article>
+
+          <!-- POST: ABC digital IDs -->
+          <article class="panel post" data-cat="media">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>Dr Priyanka Singh</strong>
+                <span>Expert commentary</span>
+                <time datetime="2025-11-22">November 2025</time>
+              </div>
+              <span class="post-tag">ABC News</span>
+            </div>
+            <div class="post-body">
+              <h3>Expert commentary on AI-generated fake digital IDs</h3>
+              <p>ABC News quoted Dr Singh on the rise of AI-generated fake digital IDs and the risks created when synthetic identity documents become easy to produce.</p>
+            </div>
+            <div class="post-actions">
+              <a href="https://www.abc.net.au/news/2025-11-22/digital-fake-ids-on-the-rise-queensland/105958526" target="_blank" rel="noopener">Read ABC story &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: UQ Contact deepfake guide -->
+          <article class="panel post" data-cat="media">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>UQ Contact Magazine</strong>
+                <span>Public guide</span>
+                <time>Public engagement</time>
+              </div>
+              <span class="post-tag">Public guide</span>
+            </div>
+            <div class="post-body">
+              <h3>How to spot a deepfake video</h3>
+              <p>UQ Contact asked Dr Singh to explain deepfake risks and practical verification cues for public audiences in the Sora 2 era.</p>
+            </div>
+            <div class="post-actions">
+              <a href="https://stories.uq.edu.au/contact-magazine/how-to-spot-a-deepfake-video/index.html" target="_blank" rel="noopener">Read guide &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: UQ Contact cookies -->
+          <article class="panel post" data-cat="media">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>UQ Contact Magazine</strong>
+                <span>Public guide</span>
+                <time>Public engagement</time>
+              </div>
+              <span class="post-tag">Public guide</span>
+            </div>
+            <div class="post-body">
+              <h3>What even are internet cookies?</h3>
+              <p>UQ Contact featured Dr Singh in a plain-language explainer on cookies, tracking, login persistence and online privacy.</p>
+            </div>
+            <div class="post-actions">
+              <a href="https://stories.uq.edu.au/contact-magazine/what-even-are-cookies/index.html" target="_blank" rel="noopener">Read story &rarr;</a>
+            </div>
+          </article>
+
+          <p class="panel feed-empty" id="feedEmpty" hidden>No updates in this category yet.</p>
+        </div>
+      </div>
+
+      <!-- ===== RIGHT RAIL ===== -->
+      <aside class="rail" aria-label="Lab summary and quick links">
+        <div class="panel rail-card">
+          <h3>Recent events</h3>
+          <ul class="rail-links">
+            <li><a href="https://symposium-dlt.org/10th/" target="_blank" rel="noopener">SDLT 2026 &middot; 19&ndash;20 Nov &middot; UQ St Lucia</a></li>
+            <li><a href="https://impact-initiative.github.io/Forensic-Readiness/" target="_blank" rel="noopener">Forensic Readiness Workshop &middot; 18 Nov &middot; UQ St Lucia</a></li>
+            <li><a href="https://impact-initiative.github.io/" target="_blank" rel="noopener">IMPACT 2026 @ ACM MM &middot; 10 Nov &middot; Rio de Janeiro</a></li>
+          </ul>
+        </div>
+
+        <div class="panel rail-profile">
+          <div class="avatar"><img src="priyanka-singh.png" alt="Dr Priyanka Singh" loading="lazy" /></div>
+          <strong>Dr Priyanka Singh</strong>
+          <span>Senior Lecturer in Cyber Security<br />Affiliate, UQ Cyber Research Centre</span>
+          <div class="identity-actions" style="justify-content:center;margin-top:14px;">
+            <a class="btn btn-secondary" href="https://about.uq.edu.au/experts/41970" target="_blank" rel="noopener">UQ Experts</a>
+          </div>
+        </div>
+
+        <div class="panel rail-card">
+          <h3>In the media</h3>
+          <ul class="rail-links">
+            <li><a href="https://www.abc.net.au/news/2026-09-24/ai-women-fifo-worker-adult-content/107158248" target="_blank" rel="noopener">ABC News &middot; AI-generated FIFO influencer investigation</a></li>
+            <li><a href="https://www.nine.com.au/australia-news/a-current-affair/michael-thought-he-d-found-his-soulmate-then-came-a-cruel-twist-20260826-p60rw0.html" target="_blank" rel="noopener">A Current Affair &middot; deepfake romance scams</a></li>
+            <li><a href="https://www.abc.net.au/news/2025-11-22/digital-fake-ids-on-the-rise-queensland/105958526" target="_blank" rel="noopener">ABC News &middot; AI-generated fake digital IDs</a></li>
+            <li><a href="https://stories.uq.edu.au/contact-magazine/how-to-spot-a-deepfake-video/index.html" target="_blank" rel="noopener">UQ Contact &middot; how to spot a deepfake</a></li>
+            <li><a href="https://stories.uq.edu.au/contact-magazine/what-even-are-cookies/index.html" target="_blank" rel="noopener">UQ Contact &middot; what even are cookies?</a></li>
+          </ul>
+        </div>
+
+        <div class="panel rail-card">
+          <h3>Research topics</h3>
+          <div class="rail-topics">
+            <span class="badge">Digital forensics</span>
+            <span class="badge">Deepfake detection</span>
+            <span class="badge">Multimedia forensics</span>
+            <span class="badge">Privacy-preserving AI</span>
+            <span class="badge">AI safety</span>
+            <span class="badge">Network intrusion detection</span>
+          </div>
+        </div>
+
+        <div class="panel rail-card">
+          <h3>Profiles</h3>
+          <ul class="rail-links">
+            <li><a href="https://about.uq.edu.au/experts/41970" target="_blank" rel="noopener">UQ Experts</a></li>
+            <li><a href="https://www.cyber.uq.edu.au/profile/1382/priyanka-singh" target="_blank" rel="noopener">UQ Cyber Centre</a></li>
+            <li><a href="https://orcid.org/0000-0001-5002-8800" target="_blank" rel="noopener">ORCID</a></li>
+            <li><a href="https://scholar.google.com/citations?user=n1pfC-0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= ABOUT ============================= -->
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">About</div>
+        <h2>Applied forensic AI for high-stakes digital evidence</h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="panel about-card">
+        <p>Led by <strong>Dr Priyanka Singh</strong>, Senior Lecturer in Cyber Security at The University of Queensland, the group works across cyber security, digital forensics, privacy and security, homomorphic encryption, cloud computing and AI-enabled content authentication.</p>
+        <p>Our core problem is urgent: synthetic and manipulated media is becoming easier to generate, harder to detect and more persuasive when paired with misleading captions or narratives. The lab studies the full chain from manipulation and propagation to detection, explanation, provenance and trustworthy user-facing verification.</p>
+        <p>We focus on systems that can survive real deployment: robust models, auditable evidence, privacy-aware workflows and outputs that people outside a benchmark setting can understand.</p>
+      </div>
+      <aside class="panel profile-card" aria-label="Dr Priyanka Singh profile card">
+        <div class="profile-photo"><img src="priyanka-singh.png" alt="Dr Priyanka Singh" /></div>
+        <h3>Dr Priyanka Singh</h3>
+        <p>Senior Lecturer in Cyber Security<br />Affiliate, UQ Cyber Research Centre</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= RESEARCH ============================= -->
+<section id="research">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Research</div>
+        <h2>Research areas</h2>
+      </div>
+      <p class="section-intro">Six active research directions across multimedia forensics, network security, audio deepfake detection and AI safety. Select a card to view figures and context from the underlying papers.</p>
+    </div>
+
+    <div class="research-grid" role="tablist" aria-label="Research areas">
+      <button class="research-card" data-area="multimodal" aria-expanded="false" aria-controls="detail-multimodal">
+        <h3>Multimodal manipulation &amp; misinformation detection</h3>
+        <p>Region-aware reasoning over images and captions, and dual-source pipelines that combine internal manipulation cues with external retrieval-based evidence.</p>
+        <div class="open-hint">View figures</div>
+      </button>
+
+      <button class="research-card" data-area="deepfake" aria-expanded="false" aria-controls="detail-deepfake">
+        <h3>Explainable deepfake detection</h3>
+        <p>Moving from black-box real/fake labels to visual, semantic and narrative explanations for forensic and non-expert users.</p>
+        <div class="open-hint">View figures</div>
+      </button>
+
+      <button class="research-card" data-area="audio" aria-expanded="false" aria-controls="detail-audio">
+        <h3>Cross-domain audio deepfake detection</h3>
+        <p>Modular, interpretable pipelines that transfer audio deepfake detection across datasets, devices and synthesis conditions.</p>
+        <div class="open-hint">View figures</div>
+      </button>
+
+      <button class="research-card" data-area="nids" aria-expanded="false" aria-controls="detail-nids">
+        <h3>Explainable network intrusion detection</h3>
+        <p>Hybrid frameworks that augment LLM prompts with cyber threat intelligence to make NIDS alerts auditable for security analysts.</p>
+        <div class="open-hint">View figures</div>
+      </button>
+
+      <button class="research-card" data-area="llmsafety" aria-expanded="false" aria-controls="detail-llmsafety">
+        <h3>LLM safety &amp; adversarial misuse</h3>
+        <p>Controlling LLM behaviour at activation level for trustworthy generation, and studying how non-experts misuse chatbots for phishing and social engineering.</p>
+        <div class="open-hint">View figures</div>
+      </button>
+
+      <button class="research-card" data-area="benchmarks" aria-expanded="false" aria-controls="detail-benchmarks">
+        <h3>Benchmarks &amp; dataset foundations</h3>
+        <p>Datasets and evaluation protocols that push detectors beyond local edits toward global scene plausibility and real-world factuality.</p>
+        <div class="open-hint">View figures</div>
+      </button>
+    </div>
+
+    <!-- 1. Multimodal -->
+    <article class="research-detail" id="detail-multimodal">
+      <div class="detail-copy">
+        <h3>Multimodal manipulation &amp; misinformation detection</h3>
+        <p>Manipulation is increasingly a communication problem, not just a pixel-level artefact problem. Persuasive posts can pair a real image with a misleading caption, a generated image with a true caption, or a coordinated package of image, text and external context. Our work treats detection as a region-aware and evidence-aware reasoning task.</p>
+        <ul>
+          <li><strong>SGS (Segmentation-Guided Scoring)</strong> extends HAMMER to handle global scene inconsistencies, such as a politician giving a speech in front of an erupting volcano, by separating foreground and background regions and comparing their semantic descriptions.</li>
+          <li><strong>D-SECURE</strong> combines a content-based manipulation detector (HAMMER) with a retrieval-based fact-checker (DEFAME) so the same pipeline can catch both subtle local edits and globally fabricated claims.</li>
+        </ul>
+      </div>
+      <div class="figure-grid">
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/sgs-fig2-pipeline.png" alt="SGS pipeline: foreground and background crops are captioned by BLIP, embedded, and compared to produce a coherence score" loading="lazy" />
+          <figcaption class="caption"><strong>SGS pipeline.</strong> Foreground and background crops are captioned independently (BLIP), embedded into a shared semantic space (MiniLM), and compared. A low similarity flags FG&ndash;BG inconsistency. Singh et al., <em>SGS: Segmentation-Guided Scoring for Global Scene Inconsistencies</em>, 2025.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/dsecure-fig2-pipeline.png" alt="D-SECURE rule-based scheme combining DEFAME and HAMMER outputs" loading="lazy" />
+          <figcaption class="caption"><strong>D-SECURE rule-based fusion.</strong> DEFAME provides the global factual verdict and HAMMER supplies local manipulation grounding; rule cases distinguish refuted, locally-but-globally-supported, manipulated-but-unverifiable, and NEI. Amarasinghe, Singh and Singh, <em>D-SECURE: Dual-Source Evidence Combination for Unified Reasoning in Misinformation Detection</em>, IMPACT @ ACM Multimedia 2026.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 2. Deepfake -->
+    <article class="research-detail" id="detail-deepfake">
+      <div class="detail-copy">
+        <h3>Explainable deepfake detection</h3>
+        <p>DF-P2E reframes deepfake detection as an explanation pipeline. Instead of stopping at a confidence score, it combines a classifier, Grad-CAM-style visual evidence, image-to-text captioning and LLM-based narrative refinement so users can inspect the reasons behind a verdict and ask follow-up questions about it.</p>
+        <ul>
+          <li>The classifier produces the initial real/fake decision and confidence.</li>
+          <li>A captioning module describes manipulated regions in forensic-aware language.</li>
+          <li>An LLM refinement layer adapts the explanation to non-expert audiences (journalists, investigators, legal users).</li>
+        </ul>
+      </div>
+      <div class="figure-grid cols-3">
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/dfp2e-fig1-comparison.png" alt="Comparison of conventional deepfake detectors with DF-P2E" loading="lazy" />
+          <figcaption class="caption"><strong>Comparison with existing pipelines.</strong> Conventional detectors output class + confidence; DF-P2E adds Grad-CAM, image-to-text and LLM narrative refinement. Tariq et al., DF-P2E, ACM Multimedia 2025.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/dfp2e-fig2-workflow.png" alt="DF-P2E overall workflow" loading="lazy" />
+          <figcaption class="caption"><strong>Overall workflow.</strong> From dataset and preprocessing through detector and XAI methods to enriched and refined natural-language explanation.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/dfp2e-fig3-interface.png" alt="DF-P2E deployed user interface" loading="lazy" />
+          <figcaption class="caption"><strong>User interface.</strong> Upload image, detection verdict, GradCAM analysis and a chat-style explanation refinement for non-technical users.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 3. Audio -->
+    <article class="research-detail" id="detail-audio">
+      <div class="detail-copy">
+        <h3>Cross-domain audio deepfake detection</h3>
+        <p>Audio deepfake detectors trained on one dataset routinely fail on another because of differences in recording conditions, codecs and synthesis methods. We study lightweight, interpretable pipelines that adapt detectors across domains without target-domain labels.</p>
+        <ul>
+          <li>Pre-trained Wav2Vec 2.0 embeddings provide a strong self-supervised front end.</li>
+          <li>A modular sequence (power transform, ANOVA-based feature selection, joint PCA, and CORAL alignment) narrows the gap between source and target distributions.</li>
+          <li>The pipeline is transparent and ablatable, making each step's contribution easy to audit before deployment.</li>
+        </ul>
+      </div>
+      <div class="figure-grid">
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/audio-fig1-pipeline.png" alt="Cross-domain audio deepfake detection pipeline" loading="lazy" />
+          <figcaption class="caption"><strong>Cross-domain pipeline.</strong> Wav2Vec2 embeddings &rarr; Yeo-Johnson power transform &rarr; ANOVA feature selection &rarr; Joint PCA &rarr; CORAL &rarr; logistic regression. Thani, Singh and Singh, <em>Unsupervised Domain Adaptation for Audio Deepfake Detection</em>, 2026.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/audio-fig2-coral.png" alt="CORAL domain alignment effect, before and after" loading="lazy" />
+          <figcaption class="caption"><strong>CORAL alignment effect.</strong> Source (ASVspoof) and target (FoR) covariance structures are matched, reducing the inter-domain gap and improving cross-domain accuracy.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 4. NIDS -->
+    <article class="research-detail" id="detail-nids">
+      <div class="detail-copy">
+        <h3>Explainable network intrusion detection</h3>
+        <p>Network intrusion detection systems often deliver near-perfect benchmark numbers but offer little for the analyst on the other end of an alert. eX-NIDS adds an LLM-based explanation layer that turns flagged NetFlows into human-readable justifications, augmented with cyber threat intelligence and protocol context.</p>
+        <ul>
+          <li>The Prompt Augmenter extracts IP threat intelligence, geo-localisation, IP history and protocol IDs for each malicious flow.</li>
+          <li>This context is fused with a base prompt, then sent to an LLM (Llama 3 / GPT-4) to generate explanations.</li>
+          <li>A novel evaluation framework checks the explanations for correctness, factual consistency and feature consistency.</li>
+        </ul>
+      </div>
+      <div class="figure-grid">
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/exnids-fig4-overview.png" alt="High-level overview of the eX-NIDS hybrid framework" loading="lazy" />
+          <figcaption class="caption"><strong>eX-NIDS framework.</strong> Malicious flows from the NIDS are augmented with context-specific information before being passed to an LLM, which produces explanations for the network operator. Houssel, Layeghy, Singh and Portmann, <em>eX-NIDS</em>, 2025.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/exnids-fig5-augmenter.png" alt="The Prompt Augmenter module structure" loading="lazy" />
+          <figcaption class="caption"><strong>Prompt Augmenter.</strong> Per-flow extractors for IP intelligence, geo-localisation, IP history, and L4/L7 protocol identification produce structured context-specific information for the LLM prompt.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 5. LLM safety -->
+    <article class="research-detail" id="detail-llmsafety">
+      <div class="detail-copy">
+        <h3>LLM safety &amp; adversarial misuse</h3>
+        <p>Two complementary directions: controlling LLM behaviour at the activation level for trustworthy generation, and studying how non-experts can already turn off-the-shelf chatbots into phishing tools. Both inform how cyber teams should reason about LLMs as both a defence surface and an attack surface.</p>
+        <ul>
+          <li><strong>PIXEL</strong> performs adaptive, position-wise activation steering with a property-aligned subspace, providing a tuning-free way to align attributes such as truthfulness.</li>
+          <li><strong>Chatbot phishing study</strong> shows how participants without prior security or coding knowledge can prompt-engineer ChatGPT, Copilot and Gemini to produce phishing emails that consistently outperform manually-written ones.</li>
+          <li><strong>Association attacks</strong> re-evaluate how much personally identifiable information can be pulled back out of large language models under realistic threat models.</li>
+        </ul>
+      </div>
+      <div class="figure-grid">
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/pixel-fig1-overview.png" alt="Overview of PIXEL: dual-view property-aligned subspace, adaptive intervention strength, orthogonal residual calibration" loading="lazy" />
+          <figcaption class="caption"><strong>PIXEL overview.</strong> Dual-view property-aligned subspace (tail-averaged + end-token), closed-form adaptive intervention strength, and sample-level orthogonal residual calibration. Yu, Li, Singh, Li, Wang and Hu, <em>PIXEL</em>, WWW 2026.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/phishing-fig1-framework.png" alt="Study framework for chatbot-assisted phishing email generation" loading="lazy" />
+          <figcaption class="caption"><strong>Chatbot-assisted phishing study.</strong> Email Creator Participants (no prior security expertise) generate phishing emails manually and via chatbots; Email Receiver Participants then rate effectiveness. Rafael, Singh and Mohanty, 2025.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 6. Benchmarks -->
+    <article class="research-detail" id="detail-benchmarks">
+      <div class="detail-copy">
+        <h3>Benchmarks &amp; dataset foundations</h3>
+        <p>Detectors are only as honest as the benchmarks they're trained and evaluated on. We build dataset extensions and evaluation suites that expose blind spots in current state-of-the-art models, particularly global scene plausibility and end-to-end factuality, which mainstream multimodal manipulation datasets do not cover.</p>
+        <ul>
+          <li><strong>DGM4+</strong> extends the DGM&#8308; benchmark with 5,000 high-quality samples introducing foreground&ndash;background mismatches and hybrids with text manipulation (FG-BG, FG-BG+TA, FG-BG+TS).</li>
+          <li><strong>ClaimReview2024+ alongside DGM&#8308;</strong> in D-SECURE supplies factuality labels (supported / refuted / NEI) so detection and fact-checking can be evaluated jointly.</li>
+          <li><strong>T-IMPACT</strong> grades contextual image&ndash;text manipulation by severity, so detectors are scored on how far an edit shifts the meaning of a post rather than on whether any edit occurred.</li>
+          <li>Failure-case curation drives method design: an illustrative example (e.g., a politician in front of a volcano) motivates the entire region-aware reasoning direction.</li>
+          <li><strong>FER bias quantification</strong> extends this thinking to affective computing, auditing ten facial emotion recognition benchmarks for demographic, visual-condition and cross-dataset generalisation bias.</li>
+        </ul>
+      </div>
+      <div class="figure-grid cols-3">
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/dgm4plus-fig3-distribution.png" alt="Distribution of DGM4+ extended dataset across pristine and manipulation categories" loading="lazy" />
+          <figcaption class="caption"><strong>DGM&#8308;+ distribution.</strong> Class types and updated dataset balance after adding FG-BG, FG-BG+TA and FG-BG+TS categories. Singh, Amarasinghe, Singh and Li, <em>DGM4+</em>, 2025.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/dsecure-fig1-examples.png" alt="Sample images from DGM4 and ClaimReview2024+ benchmarks" loading="lazy" />
+          <figcaption class="caption"><strong>Joint evaluation samples.</strong> DGM&#8308; (pristine, FS, FA, TS, TA) and ClaimReview2024+ (supported, refuted, NEI) cover both local manipulation and global factuality. D-SECURE, 2026.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <img src="images/paper-diagrams/sgs-fig1-failure.png" alt="Illustrative failure case: subject and caption locally aligned but globally implausible" loading="lazy" />
+          <figcaption class="caption"><strong>Motivating failure case.</strong> Subject and caption align locally, but the scene is globally implausible. This is the failure mode targeted by FG&ndash;BG reasoning. SGS, 2025.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <div class="theme-strip" aria-label="Additional research themes">
+      <div class="theme-pill"><strong>Privacy-preserving forensics</strong>Encrypted-domain analysis, homomorphic image hashing and secure matching for sensitive institutional media.</div>
+      <div class="theme-pill"><strong>Cyber threat intelligence sharing</strong>Secure collaborative CTI workflows that reduce privacy leakage while improving incident response.</div>
+      <div class="theme-pill"><strong>Knowledge distillation for LLMs</strong>Compressing and adapting massive language models for embedded, industrial and domain-specific deployment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PUBLICATIONS ============================= -->
+<section id="publications">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Publications</div>
+        <h2>Recent acceptances and technical themes</h2>
+      </div>
+      <p class="section-intro">Newly accepted work from the research team, alongside the group's broader publication themes.</p>
+    </div>
+
+    <div class="panel pub-panel">
+
+      <article class="pub-item">
+        <div class="pub-mark" aria-hidden="true">FSI:DI</div>
+        <div>
+          <h3>Extending Detection Engineering to Digital Forensics: The Velociraptor Unified Detection-Forensics Methodology</h3>
+          <div class="pub-venue">Forensic Science International: Digital Investigation &middot; DFRWS APAC 2026</div>
+          <div class="pub-authors">Aghni Anugrah Raesa, Adithyan Shaji Nambiar, Veda Dawoonauth, Aditya Kumar, Mike Cohen (Velocidex Enterprises), <b>Priyanka Singh</b></div>
+          <p class="pub-note">A unified methodology that treats durable forensic artefacts as structured log sources for Sigma detection rules, so that detection logic initiates targeted evidence acquisition and every alert carries the artefacts that support it. A four-stage process converts artefact knowledge into reusable rules, and positional correlation extends that logic to artefacts that record no timestamps. Two case studies demonstrate the approach: bursts of network discovery activity (MITRE ATT&amp;CK T1016) in Windows Prefetch, and a four-step infection chain in Linux bash history.</p>
+          <div class="badges">
+            <span class="badge">Digital forensics</span>
+            <span class="badge">Detection engineering</span>
+            <span class="badge">Velociraptor</span>
+            <span class="badge">Sigma</span>
+            <span class="badge">Endpoint triage</span>
+          </div>
+          <div class="pub-status">Accepted</div>
+        </div>
+      </article>
+
+      <article class="pub-item">
+        <div class="pub-mark" aria-hidden="true">Sci Rep</div>
+        <div>
+          <h3>Bias quantification across demographic, visual-condition, and generalization axes in facial emotion recognition datasets</h3>
+          <div class="pub-venue">Scientific Reports &middot; Nature Portfolio &middot; 2026</div>
+          <div class="pub-authors">Anurag Dutta (IIT Kharagpur), <b>Priyanka Singh</b> (UQ), Ruchira Naskar (IIEST Shibpur), Rajat Subhra Chakraborty (IIT Kharagpur)</div>
+          <p class="pub-note">A comprehensive bias audit of publicly available facial emotion recognition datasets spanning roughly two decades. The paper introduces a three-axis bias taxonomy covering demographic variables (gender, race, age), visual-condition variables (illumination and occlusion) and cross-dataset generalisation, harmonised across ten benchmarks through a few-shot hybrid annotation pipeline validated by inter-annotator agreement. A leave-one-dataset-out study shows that generalisation degrades substantially and unevenly across the three axes.</p>
+          <div class="badges">
+            <span class="badge">Dataset bias</span>
+            <span class="badge">Fairness</span>
+            <span class="badge">Facial emotion recognition</span>
+            <span class="badge">Benchmarks</span>
+          </div>
+          <div class="pub-status">Accepted</div>
+        </div>
+      </article>
+
+      <article class="pub-item">
+        <div class="pub-mark" aria-hidden="true">Inf Sci</div>
+        <div>
+          <h3>Association Attacks: Understanding Privacy Threats in Large Language Models</h3>
+          <div class="pub-venue">Information Sciences &middot; Elsevier &middot; 2026</div>
+          <div class="pub-authors">Paul R. B. Houssel, Manjiang Yu, <b>Priyanka Singh</b> &mdash; The University of Queensland</div>
+          <p class="pub-note">A re-evaluation of association attacks against large language models under realistic threat scenarios: larger models, no access to the training dataset, and a broader range of personally identifiable information types. The study finds extraction rates below 1% where no semantic relationship exists between the entity and the target PII, with attacks succeeding mainly on information that is already ubiquitously public &mdash; while also showing that such attacks can be run at scale.</p>
+          <div class="badges">
+            <span class="badge">LLM privacy</span>
+            <span class="badge">PII leakage</span>
+            <span class="badge">Memorisation</span>
+            <span class="badge">Association attacks</span>
+          </div>
+          <div class="pub-status">Accepted</div>
+        </div>
+      </article>
+
+      <div class="pub-group-head">
+        <h3>IMPACT 2026 Workshop &middot; ACM Multimedia 2026</h3>
+        <p>Our papers in the programme of IMPACT: Impact-aware Multimodal Persuasive Analysis and Contextual Trust, held at ACM Multimedia 2026 in Rio de Janeiro, Brazil, on 10 November 2026.</p>
+      </div>
+
+      <article class="pub-item">
+        <div class="pub-mark" aria-hidden="true">ACM MM</div>
+        <div>
+          <h3>Adaptive Dual-Channel Diffusion of Disinformation and Correction with LLM-Calibrated Influence on Networks</h3>
+          <div class="pub-venue">IMPACT 2026 &middot; ACM Multimedia 2026</div>
+          <div class="pub-authors">Navnidhi Gandhi, Gagandeep Singh, Samya Muhuri, <b>Priyanka Singh</b></div>
+          <p class="pub-note">Models the spread of disinformation and of corrective information as two competing diffusion channels across a social network, with influence weights calibrated by a large language model so that propagation reflects the persuasive force of the content rather than network topology alone.</p>
+          <div class="badges">
+            <span class="badge">Information diffusion</span>
+            <span class="badge">Disinformation</span>
+            <span class="badge">Network analysis</span>
+            <span class="badge">LLM calibration</span>
+          </div>
+          <div class="pub-status">Accepted</div>
+        </div>
+      </article>
+
+      <article class="pub-item">
+        <div class="pub-mark" aria-hidden="true">ACM MM</div>
+        <div>
+          <h3>D-SECURE: Dual-Source Evidence Combination for Unified Reasoning in Misinformation Detection</h3>
+          <div class="pub-venue">IMPACT 2026 &middot; ACM Multimedia 2026</div>
+          <div class="pub-authors">Samudi Amarasinghe, Gagandeep Singh, <b>Priyanka Singh</b></div>
+          <p class="pub-note">Combines a content-based manipulation detector (HAMMER) with a retrieval-based fact-checker (DEFAME) so a single pipeline can catch both subtle local edits and globally fabricated claims. A rule-based fusion scheme distinguishes refuted, locally-but-globally-supported, manipulated-but-unverifiable and not-enough-information cases.</p>
+          <div class="badges">
+            <span class="badge">Multimodal misinformation</span>
+            <span class="badge">Evidence combination</span>
+            <span class="badge">Fact-checking</span>
+            <span class="badge">Explainability</span>
+          </div>
+          <div class="pub-status">Accepted</div>
+        </div>
+      </article>
+
+      <article class="pub-item">
+        <div class="pub-mark" aria-hidden="true">ACM MM</div>
+        <div>
+          <h3>T-IMPACT: A Severity-Aware Benchmark for Contextual Image&ndash;Text Manipulation</h3>
+          <div class="pub-venue">IMPACT 2026 &middot; ACM Multimedia 2026</div>
+          <div class="pub-authors">Gagandeep Singh, Aaditya Yadav, <b>Priyanka Singh</b></div>
+          <p class="pub-note">A benchmark for contextual image&ndash;text manipulation that grades samples by severity rather than treating every edit as equally deceptive, so detectors can be evaluated on how much a manipulation actually changes the meaning of a post.</p>
+          <div class="badges">
+            <span class="badge">Benchmarks</span>
+            <span class="badge">Image&ndash;text manipulation</span>
+            <span class="badge">Severity grading</span>
+            <span class="badge">Evaluation</span>
+          </div>
+          <div class="pub-status">Accepted</div>
+        </div>
+      </article>
+
+      <article class="pub-item">
+        <div class="pub-mark" aria-hidden="true">ACM MM</div>
+        <div>
+          <h3>ExactUMM: Exact Task and Data Unlearning via Model Merging</h3>
+          <div class="pub-venue">IMPACT 2026 &middot; ACM Multimedia 2026</div>
+          <div class="pub-authors">Shogo Terashima, <b>Priyanka Singh</b>, Zihan Wang, Guangdong Bai</div>
+          <p class="pub-note">Removes the influence of specific tasks or training data from a model through model merging, targeting exact rather than approximate unlearning &mdash; relevant to takedown requests, privacy obligations and the right to erasure in deployed multimedia models.</p>
+          <div class="badges">
+            <span class="badge">Machine unlearning</span>
+            <span class="badge">Model merging</span>
+            <span class="badge">Privacy</span>
+            <span class="badge">Right to erasure</span>
+          </div>
+          <div class="pub-status">Accepted</div>
+        </div>
+      </article>
+
+      <article class="pub-item">
+        <div class="pub-mark" aria-hidden="true">Themes</div>
+        <div>
+          <h3>Selected themes across the group's work</h3>
+          <div class="pub-venue">Research profiles</div>
+          <p class="pub-note">The group's public research profiles span digital forensics, multimedia forensics, encrypted-domain processing, cloud security, privacy-preserving AI and deepfake detection.</p>
+          <div class="badges">
+            <span class="badge">Digital forensics</span>
+            <span class="badge">Multimedia forensics</span>
+            <span class="badge">Encrypted-domain processing</span>
+            <span class="badge">Deepfake detection</span>
+            <span class="badge">Privacy-preserving AI</span>
+            <span class="badge">AI safety</span>
+            <span class="badge">Network intrusion detection</span>
+            <span class="badge">Knowledge distillation</span>
+          </div>
+          <div style="margin-top:14px;"><a href="https://about.uq.edu.au/experts/41970" target="_blank" rel="noopener">UQ Experts profile &rarr;</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================= WORKSHOPS ============================= -->
+<section id="workshops">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Workshops</div>
+        <h2>Workshops</h2>
+      </div>
+      <p class="section-intro">Selected workshops organised or co-organised across multimedia forensics, digital forensics, AI security and digital public infrastructure.</p>
+    </div>
+
+    <div class="cards-grid">
+      <article class="panel card">
+        <span class="tag">CVPR 2026</span>
+        <h3>PP-MisDet: From Perception to Persuasion</h3>
+        <p><strong>From Perception to Persuasion: Challenges and Advances in Misinformation Detection in Society.</strong> A CVPR 2026 workshop on multimodal misinformation, falsified visual evidence, trustworthy evaluation and high-stakes societal impact.</p>
+        <p class="meta">CVPR 2026 &middot; Denver, USA</p>
+        <div class="links">
+          <a class="link" href="https://eecs.uq.edu.au/CVPR2026" target="_blank" rel="noopener">Workshop page &rarr;</a>
+          <a class="link" href="https://cvpr.thecvf.com/virtual/2026/workshop/36100" target="_blank" rel="noopener">Video recording &rarr;</a>
+        </div>
+      </article>
+
+      <article class="panel card">
+        <span class="tag">ACM MM 2026</span>
+        <h3>IMPACT: Impact-aware Multimodal Persuasive Analysis and Contextual Trust</h3>
+        <p>A full-day ACM Multimedia 2026 workshop on multimedia-native, persuasion-optimised misinformation, contextual trust, provenance, robustness and human-centred verification, with four keynotes, eight accepted papers and the T-IMPACT Challenge.</p>
+        <p class="meta">ACM Multimedia 2026 &middot; Rio de Janeiro, Brazil &middot; 10 November 2026</p>
+        <div class="links">
+          <a class="link" href="https://impact-initiative.github.io/" target="_blank" rel="noopener">Workshop page &rarr;</a>
+          <a class="link" href="#publications">Accepted papers &rarr;</a>
+        </div>
+      </article>
+
+      <article class="panel card">
+        <span class="tag">UQ Cyber &middot; AEA Ignite</span>
+        <h3>Next Generation Forensic Readiness for Building Trust in Social Communications</h3>
+        <p>A one-day workshop across digital forensics and investigative readiness, AI verification and trustworthy communications, and cyber resilience and compliance, with keynotes from Rapid7, NFSU, CyberAgile and IIT Kharagpur, a hands-on forensics session and student project demos including the APMM showcase.</p>
+        <p class="meta">Hawken Engineering Building, UQ St Lucia &middot; 18 November 2026</p>
+        <div class="links"><a class="link" href="https://impact-initiative.github.io/Forensic-Readiness/" target="_blank" rel="noopener">Workshop site &rarr;</a></div>
+      </article>
+
+      <article class="panel card">
+        <span class="tag">SDLT 2026</span>
+        <h3>10th Symposium on Distributed Ledger Technology</h3>
+        <p>A forum for researchers, industry and policymakers across consensus and scalability, smart contracts, blockchain forensics and threat intelligence, decentralised identity, and post-quantum ledgers. Dr Priyanka Singh served as a General Chair; proceedings appear in Springer's CCIS series.</p>
+        <p class="meta">Hawken Engineering Building, UQ St Lucia &middot; 19&ndash;20 November 2026</p>
+        <div class="links">
+          <a class="link" href="https://symposium-dlt.org/10th/" target="_blank" rel="noopener">Symposium website &rarr;</a>
+        </div>
+      </article>
+
+      <article class="panel card">
+        <span class="tag">APVRS 2026</span>
+        <h3>Australian Society of Ophthalmologists Cybersecurity Panel &mdash; Let&rsquo;s Go Phishing!</h3>
+        <p>Invited keynote in the cybersecurity panel at <strong>&lsquo;Where Retina Meets the Reef&rsquo;</strong>, the 19th Annual Asia-Pacific Vitreo-retina Society Congress, bringing phishing, social engineering and AI-enabled fraud research to a clinical ophthalmology audience.</p>
+        <p class="meta">APVRS Congress &middot; Gold Coast, Australia &middot; 28&ndash;30 August 2026</p>
+        <div class="links"><a class="link" href="https://2026.apvrs.org/program-schedule/?code=1054" target="_blank" rel="noopener">Session in the programme &rarr;</a></div>
+      </article>
+
+      <article class="panel card">
+        <span class="tag">DFRWS APAC 2024</span>
+        <h3>Understanding and Analysing Executable and Linkable Format (ELF) Files</h3>
+        <p>A DFRWS APAC 2024 workshop by Parag Rughani and Priyanka Singh on Linux binary internals, ELF file structure and malicious ELF analysis for digital forensics.</p>
+        <p class="meta">DFRWS APAC 2024 &middot; Brisbane, Australia</p>
+        <div class="links"><a class="link" href="https://dfrws.org/presentation/dfrws-apac-2024-understanding-and-analyzing-executable-and-linkable-format-elf-files/" target="_blank" rel="noopener">Workshop page &rarr;</a></div>
+      </article>
+
+      <article class="panel card">
+        <span class="tag">DFRWS USA 2026</span>
+        <h3>Chain of Infection Detection: Cross-Domain Forensic Artefact Correlation</h3>
+        <p>A hands-on DFRWS USA 2026 workshop on reconstructing infection chains by correlating artefacts across volatile memory, persistent storage and network captures.</p>
+        <p class="meta">DFRWS USA 2026 &middot; Monday, 27 July &middot; Onsite workshop</p>
+        <div class="links"><a class="link" href="https://dfrws.org/dfrws-usa-2026-workshop-chain-of-infection-detection-a-hands-on-workshop-on-cross-domain-forensic-artifact-correlation/" target="_blank" rel="noopener">Workshop page &rarr;</a></div>
+      </article>
+
+      <article class="panel card">
+        <span class="tag">UQ&ndash;Exeter</span>
+        <h3>Workshop on AI Integration in Businesses: A Perspective on Efficiency VS Security Risks</h3>
+        <p>A UQ&ndash;University of Exeter collaboration examining how AI adoption improves automation, decision-making and productivity while creating new cyber security, privacy and model-risk challenges.</p>
+        <p class="meta">UQ Cyber Research Centre &middot; 24 November 2025</p>
+        <div class="links"><a class="link" href="https://www.cyber.uq.edu.au/event/1581/workshop-ai-integration-businesses-perspective-efficiency-vs-security-risks" target="_blank" rel="noopener">Workshop page &rarr;</a></div>
+      </article>
+
+      <article class="panel card">
+        <span class="tag">UQ&ndash;ICRIER &middot; AICCTP</span>
+        <h3>Governing for Trust: Inclusive, Efficient, and Secure Digital Public Infrastructure</h3>
+        <p>The culminating expert feedback forum for the AICCTP project, hosted by UQ Cyber with ICRIER. Keynote addresses, presentation of the draft India and Australia comparative report, and a structured panel across inclusion, efficiency, and security, privacy and trust.</p>
+        <p class="meta">UQ Brisbane City &middot; Brisbane &middot; 30 July 2026</p>
+        <div class="links"><a class="link" href="https://impact-initiative.github.io/aicctp-dpi/" target="_blank" rel="noopener">Conference site &rarr;</a></div>
+      </article>
+
+      <article class="panel card">
+        <span class="tag">UQ&ndash;ICRIER &middot; AICCTP</span>
+        <h3>Digital Public Infrastructure and Public Service Delivery: Inclusion, Efficiency, and Security</h3>
+        <p>A UQ&ndash;Indian Council for Research on International Economic Relations collaboration under the Australia&ndash;India Cyber and Critical Technology Partnership, funded by DFAT, focused on DPI-enabled public service delivery.</p>
+        <p class="meta">ICRIER &middot; New Delhi &middot; 8 May 2026</p>
+        <div class="links"><a class="link" href="https://icrier.org/events/digital-public-infrastructure-and-public-service-delivery-inclusion-efficiency-security/" target="_blank" rel="noopener">Workshop page &rarr;</a></div>
+      </article>
+
+      <article class="panel card">
+        <span class="tag">UQ&ndash;ICRIER &middot; AICCTP</span>
+        <h3>Transformation of Health Systems through Digital Public Infrastructure</h3>
+        <p>A UQ&ndash;Indian Council for Research on International Economic Relations collaboration under the Australia&ndash;India Cyber and Critical Technology Partnership, funded by DFAT, focused on digital public infrastructure for health systems.</p>
+        <p class="meta">ICRIER &middot; New Delhi &middot; 9 January 2026</p>
+        <div class="links"><a class="link" href="https://icrier.org/pdf/Transformation-of-Health-Systems-through-Digital-Public-Infrastructure.pdf" target="_blank" rel="noopener">Workshop outcome document &rarr;</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= GALLERY ============================= -->
+<section id="gallery" data-gallery-section>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Gallery</div>
+        <h2>Workshops, talks and community moments</h2>
+      </div>
+      <p class="section-intro">Selected photos from lab activities, public engagement and cyber forensics community events.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- November 2026 events: each tile hides until its photo exists -->
+      <article class="gallery-item" data-optional-media data-gallery-image="SDLT1" data-caption="10th Symposium on Distributed Ledger Technology, Hawken Engineering Building, UQ St Lucia, 19&ndash;20 November 2026.">
+        <div class="gallery-thumb">
+          <img src="images/SDLT1.jpg" alt="SDLT 2026 at UQ St Lucia" loading="lazy" />
+        </div>
+        <div class="gallery-caption">SDLT 2026 &middot; UQ St Lucia</div>
+      </article>
+
+      <article class="gallery-item" data-optional-media data-gallery-image="Forensic2" data-caption="Next Generation Forensic Readiness for Building Trust in Social Communications, UQ, 18 November 2026.">
+        <div class="gallery-thumb">
+          <img src="images/Forensic2.jpg" alt="Speakers and participants at the Forensic Readiness Workshop at UQ" loading="lazy" />
+        </div>
+        <div class="gallery-caption">Forensic Readiness Workshop &middot; November 2026</div>
+      </article>
+
+      <article class="gallery-item" data-optional-media data-gallery-image="IMPACT3" data-caption="IMPACT 2026 workshop at ACM Multimedia 2026, Rio de Janeiro, 10 November 2026.">
+        <div class="gallery-thumb">
+          <img src="images/IMPACT3.jpg" alt="IMPACT 2026 organisers and speakers at ACM Multimedia, Rio de Janeiro" loading="lazy" />
+        </div>
+        <div class="gallery-caption">IMPACT 2026 &middot; Rio de Janeiro</div>
+      </article>
+
+      <article class="gallery-item" data-optional-media data-gallery-image="IMPACT5" data-caption="Christ the Redeemer, Rio de Janeiro, during ACM Multimedia 2026.">
+        <div class="gallery-thumb">
+          <img src="images/IMPACT5.jpg" alt="Christ the Redeemer statue, Rio de Janeiro" loading="lazy" />
+        </div>
+        <div class="gallery-caption">Rio de Janeiro &middot; ACM Multimedia 2026</div>
+      </article>
+
+      <article class="gallery-item" data-optional-media data-gallery-image="cysea" data-caption="Participants at the CySEA Academic Workshop, 23 September 2026, bringing together cyber security academics from universities across Australia.">
+        <div class="gallery-thumb">
+          <img src="images/cysea.jpg" alt="Participants at the CySEA Academic Workshop" loading="lazy" />
+        </div>
+        <div class="gallery-caption">CySEA Academic Workshop &middot; September 2026</div>
+      </article>
+
+      <article class="gallery-item" data-optional-media data-gallery-image="apvrstalk" data-caption="Dr Priyanka Singh (second from right) at the 19th Asia-Pacific Vitreo-retina Society Congress, Gold Coast, August 2026.">
+        <div class="gallery-thumb">
+          <img src="images/apvrstalk.jpg" alt="Dr Priyanka Singh with speakers and delegates at the 19th APVRS Congress, Gold Coast" loading="lazy" />
+        </div>
+        <div class="gallery-caption">APVRS 2026 &middot; Gold Coast</div>
+      </article>
+
+      <article class="gallery-item" data-optional-media data-gallery-image="IMG_6183" data-caption="Structured Feedback Discussion panel at the Governing for Trust forum, UQ Brisbane City, 30 July 2026.">
+        <div class="gallery-thumb">
+          <img src="images/IMG_6183.jpg" alt="Structured feedback discussion panel at the Governing for Trust forum" loading="lazy" />
+        </div>
+        <div class="gallery-caption">Governing for Trust &middot; structured feedback panel</div>
+      </article>
+
+      <article class="gallery-item" data-gallery-image="IMG_6233" data-caption="Governing for Trust digital public infrastructure forum at UQ Brisbane City, 30 July 2026.">
+        <div class="gallery-thumb">
+          <img src="images/IMG_6233.jpg" alt="Governing for Trust digital public infrastructure forum at UQ Brisbane City" loading="lazy" />
+        </div>
+        <div class="gallery-caption">Governing for Trust &middot; UQ Brisbane City</div>
+      </article>
+
+      <article class="gallery-item" data-gallery-image="IMG_6234" data-caption="Speakers and participants at the Governing for Trust forum, 30 July 2026.">
+        <div class="gallery-thumb">
+          <img src="images/IMG_6234.jpg" alt="Speakers and participants at the Governing for Trust forum" loading="lazy" />
+        </div>
+        <div class="gallery-caption">Governing for Trust &middot; speakers and participants</div>
+      </article>
+
+      <article class="gallery-item" data-gallery-image="DFRWS_2024_keynote" data-caption="DFRWS APAC 2024 with conference organisers and keynote speakers in Brisbane.">
+        <div class="gallery-thumb">
+          <img src="images/gallery/DFRWS_2024_keynote.jpg" alt="DFRWS APAC 2024 group photo with conference organisers and keynote speakers" loading="lazy" />
+        </div>
+        <div class="gallery-caption">DFRWS APAC 2024 &middot; organisers and keynote speakers</div>
+      </article>
+
+      <article class="gallery-item" data-gallery-image="DFRWS_2024_workshop" data-caption="DFRWS APAC 2024 workshop and student volunteers in Brisbane.">
+        <div class="gallery-thumb">
+          <img src="images/gallery/DFRWS_2024_workshop.jpg" alt="DFRWS APAC 2024 workshop with student volunteers" loading="lazy" />
+        </div>
+        <div class="gallery-caption">DFRWS APAC 2024 &middot; workshop and volunteers</div>
+      </article>
+
+      <article class="gallery-item" data-gallery-image="Workshop_AI_Integration_2025" data-caption="UQ Cyber workshop on AI integration in businesses, efficiency and security risks.">
+        <div class="gallery-thumb">
+          <img src="images/gallery/Workshop_AI_Integration_2025.jpg" alt="Workshop panel on AI integration in businesses and security risks" loading="lazy" />
+        </div>
+        <div class="gallery-caption">AI integration in businesses workshop</div>
+      </article>
+
+      <article class="gallery-item" data-gallery-image="QuASI_Panel_2025" data-caption="QuASI panel on ethics, law and global priorities in AI governance.">
+        <div class="gallery-thumb">
+          <img src="images/gallery/QuASI_Panel_2025.jpg" alt="QuASI panel on ethics law and AI governance" loading="lazy" />
+        </div>
+        <div class="gallery-caption">QuASI panel &middot; AI governance</div>
+      </article>
+
+      <article class="gallery-item" data-gallery-image="QLD_Govt_AI_Executive_2026" data-caption="Invited talk to the Queensland Government AI Executive Leadership Program.">
+        <div class="gallery-thumb">
+          <img src="images/gallery/QLD_Govt_AI_Executive_2026.jpg" alt="Invited talk at Queensland Government AI Executive Leadership Program" loading="lazy" />
+        </div>
+        <div class="gallery-caption">Queensland Government AI Executive Leadership Program</div>
+      </article>
+
+      <article class="gallery-item" data-gallery-image="ANU_NYSF_Talk" data-caption="ANU National Youth Science Forum session with Year 12 STEM students at UQ.">
+        <div class="gallery-thumb">
+          <img src="images/gallery/ANU_NYSF_Talk.jpg" alt="ANU National Youth Science Forum cyber security session" loading="lazy" />
+        </div>
+        <div class="gallery-caption">ANU National Youth Science Forum</div>
+      </article>
+
+      <article class="gallery-item" data-gallery-image="SDLT_2025_Panel" data-caption="SDLT 2025 panel on AI-powered distributed ledgers at Deakin University, Melbourne.">
+        <div class="gallery-thumb">
+          <img src="images/gallery/SDLT_2025_Panel.jpg" alt="SDLT 2025 panel on AI-powered distributed ledgers" loading="lazy" />
+        </div>
+        <div class="gallery-caption">SDLT 2025 &middot; AI-powered distributed ledgers</div>
+      </article>
+
+      <article class="gallery-item" data-gallery-image="UQ_Young_Alumni_2024" data-caption="UQ Young Alumni event on deepfakes and online verification.">
+        <div class="gallery-thumb">
+          <img src="images/gallery/UQ_Young_Alumni_2024.jpg" alt="UQ Young Alumni event on deepfakes and online verification" loading="lazy" />
+        </div>
+        <div class="gallery-caption">UQ Young Alumni &middot; deepfakes mini masterclass</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= TEAM ============================= -->
+<section id="team">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Team</div>
+        <h2>People and mentoring</h2>
+      </div>
+      <p class="section-intro">Leadership and student team across multimodal misinformation, audio deepfake detection and cyber forensics.</p>
+    </div>
+
+    <div class="team-grid">
+      <article class="panel team-card">
+        <div class="team-photo"><img src="priyanka-singh.png" alt="Dr Priyanka Singh" loading="lazy" /></div>
+        <div class="team-name">Dr Priyanka Singh</div>
+        <div class="team-role">Senior Lecturer in Cyber Security &middot; School of EECS &middot; Affiliate, UQ Cyber Research Centre</div>
+        <div class="team-keywords">
+          <span class="badge">Multimedia forensics</span>
+          <span class="badge">Deepfake detection</span>
+          <span class="badge">Privacy-preserving AI</span>
+        </div>
+        <p class="team-bio">Lab lead. Research spans cyber security, digital forensics, privacy-preserving AI, homomorphic encryption and AI-enabled content authentication, with public commentary on deepfakes, synthetic identity and online verification.</p>
+        <a class="link" href="https://about.uq.edu.au/experts/41970" target="_blank" rel="noopener">UQ Experts profile &rarr;</a>
+      </article>
+
+      <article class="panel team-card">
+        <div class="team-photo"><img src="Gagandeep-Singh.jpg" alt="Gagandeep Singh" loading="lazy" /></div>
+        <div class="team-name">Gagandeep Singh</div>
+        <div class="team-role">Research student &middot; School of EECS &middot; T-IMPACT initiative</div>
+        <div class="team-keywords">
+          <span class="badge">Multimodal misinformation</span>
+          <span class="badge">Scene plausibility</span>
+          <span class="badge">Benchmarks</span>
+        </div>
+        <p class="team-bio">I'm a research student in the School of Electrical Engineering and Computer Science at the University of Queensland. My work focuses on multimodal misinformation detection and extending state-of-the-art detectors. I also build benchmarks and pipelines that combine content-based manipulation detection with retrieval-based fact-checking.</p>
+        <a class="link" href="https://www.linkedin.com/in/gagandeep-singh-12a91b144" target="_blank" rel="noopener">LinkedIn &rarr;</a>
+      </article>
+
+      <article class="panel team-card">
+        <div class="team-photo"><img src="Samudi.jpg" alt="Samudi Amarasinghe" loading="lazy" /></div>
+        <div class="team-name">Samudi Amarasinghe</div>
+        <div class="team-role">Master's student &middot; School of EECS</div>
+        <div class="team-keywords">
+          <span class="badge">Misinformation</span>
+          <span class="badge">Cybersecurity</span>
+          <span class="badge">Machine learning</span>
+        </div>
+        <p class="team-bio">I am a Master's student studying computer science and cybersecurity in the School of Electrical Engineering and Computer Science at the University of Queensland. My area of interest is misinformation, with a focus on evidence combination for detection. I also strive to improve the explainability of detection, to make systems accessible to all users.</p>
+        <a class="link" href="https://www.linkedin.com/in/samudi-amarasinghe-395285322" target="_blank" rel="noopener">LinkedIn &rarr;</a>
+      </article>
+
+      <article class="panel team-card">
+        <div class="team-photo"><img src="Urawee.jpg" alt="Urawee Thani" loading="lazy" /></div>
+        <div class="team-name">Urawee Thani</div>
+        <div class="team-role">Software Engineering thesis student &middot; School of EECS</div>
+        <div class="team-keywords">
+          <span class="badge">Machine learning</span>
+          <span class="badge">Audio deepfake detection</span>
+          <span class="badge">Cross-domain generalisation</span>
+        </div>
+        <p class="team-bio">I'm a software engineering student currently undertaking a thesis in machine learning, speech processing, and audio deepfake detection. My recent work focuses on cross-domain generalisation and improving the robustness of AI models across diverse datasets and real-world conditions.</p>
+        <a class="link" href="https://www.linkedin.com/in/uraweeThani" target="_blank" rel="noopener">LinkedIn &rarr;</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= CONTACT ============================= -->
+<section id="contact" style="border-bottom:0;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Contact</div>
+        <h2>Contact and collaboration</h2>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <article class="panel contact-card">
+        <h3>Email</h3>
+        <p><a href="mailto:priyanka.singh@uq.edu.au">priyanka.singh@uq.edu.au</a></p>
+      </article>
+      <article class="panel contact-card">
+        <h3>Affiliation</h3>
+        <p>The University of Queensland<br />School of Electrical Engineering and Computer Science<br />Brisbane, Australia</p>
+      </article>
+      <article class="panel contact-card">
+        <h3>Research profiles</h3>
+        <p><a href="https://about.uq.edu.au/experts/41970" target="_blank" rel="noopener">UQ Experts</a><br /><a href="https://www.cyber.uq.edu.au/profile/1382/priyanka-singh" target="_blank" rel="noopener">UQ Cyber Centre</a><br /><a href="https://orcid.org/0000-0001-5002-8800" target="_blank" rel="noopener">ORCID</a><br /><a href="https://scholar.google.com/citations?user=n1pfC-0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>AI-enabled Cyber Forensics Lab</strong> &middot; University of Queensland &middot; School of Electrical Engineering and Computer Science</p>
+    <p>Research in multimedia forensics, privacy-preserving cyber security and trustworthy AI-enabled verification.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button type="button" id="lightboxClose" aria-label="Close gallery image">&times;</button>
+  <div>
+    <img id="lightboxImg" alt="" />
+    <p id="lightboxCaption"></p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    /* ---------- Research area tabs ---------- */
+    const buttons = Array.from(document.querySelectorAll('.research-card'));
+    const panels = Array.from(document.querySelectorAll('.research-detail'));
+
+    function selectArea(area, scroll) {
+      buttons.forEach(btn => {
+        const isActive = btn.dataset.area === area;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-expanded', String(isActive));
+      });
+      panels.forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'detail-' + area);
+      });
+      const activePanel = document.getElementById('detail-' + area);
+      if (activePanel && scroll !== false) activePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    buttons.forEach(btn => btn.addEventListener('click', () => selectArea(btn.dataset.area)));
+
+    /* Deep links from feed posts into a research area */
+    document.querySelectorAll('[data-open-area]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        selectArea(link.dataset.openArea);
+      });
+    });
+
+    /* ---------- Newsroom filter chips ---------- */
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    const posts = Array.from(document.querySelectorAll('.post'));
+    const emptyMsg = document.getElementById('feedEmpty');
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const filter = chip.dataset.filter;
+        chips.forEach(c => c.classList.toggle('active', c === chip));
+        let visible = 0;
+        posts.forEach(post => {
+          const show = filter === 'all' || post.dataset.cat === filter;
+          post.hidden = !show;
+          if (show) visible++;
+        });
+        if (emptyMsg) emptyMsg.hidden = visible !== 0;
+      });
+    });
+
+    /* ---------- Graceful degradation for images not yet uploaded ---------- */
+    document.querySelectorAll('.profile-photo img, .team-photo img, .rail-profile .avatar img').forEach(img => {
+      img.addEventListener('error', () => {
+        const wrap = img.closest('.profile-photo, .team-photo, .avatar');
+        if (wrap) wrap.style.display = 'none';
+      });
+    });
+
+    /* Blocks marked data-optional-media disappear until their image exists */
+    document.querySelectorAll('[data-optional-media]').forEach(block => {
+      const img = block.querySelector('img');
+      if (!img) return;
+      const hide = () => {
+        block.style.display = 'none';
+        /* If every photo in a two-up grid is missing, hide the grid too */
+        const grid = block.parentElement && block.parentElement.closest('.post-media.grid-2');
+        if (grid && Array.from(grid.children).every(c => c.style.display === 'none')) grid.style.display = 'none';
+      };
+      img.addEventListener('error', hide);
+      if (img.complete && img.naturalWidth === 0) hide();
+    });
+
+    /* Optional local video: hide the player and show a note until the file exists */
+    document.querySelectorAll('video[data-optional-video]').forEach(video => {
+      const fallbackSel = video.dataset.fallback;
+      const fallback = fallbackSel ? document.querySelector(fallbackSel) : null;
+      const wrapper = video.closest('.post-media');
+      let failed = 0;
+      const sources = Array.from(video.querySelectorAll('source'));
+      const onFail = () => {
+        failed++;
+        if (failed < sources.length) return;
+        if (wrapper) wrapper.style.display = 'none';
+        if (fallback) fallback.hidden = false;
+      };
+      if (!sources.length) { onFail(); return; }
+      sources.forEach(source => source.addEventListener('error', onFail));
+      video.addEventListener('error', onFail);
+    });
+
+    /* ---------- Lightbox ---------- */
+    const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+    const mediaFigures = Array.from(document.querySelectorAll('.paper-figure, .post-media figure, figure.post-media'));
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbCaption = document.getElementById('lightboxCaption');
+    const lbClose = document.getElementById('lightboxClose');
+
+    function openLightbox(src, alt, caption) {
+      if (!lb || !lbImg || !lbCaption || !src) return;
+      lbImg.src = src;
+      lbImg.alt = alt || '';
+      lbCaption.innerHTML = caption || '';
+      lb.classList.add('active');
+      lb.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      if (!lb) return;
+      lb.classList.remove('active');
+      lb.setAttribute('aria-hidden', 'true');
+      if (lbImg) lbImg.src = '';
+      if (lbCaption) lbCaption.textContent = '';
+    }
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        if (!img) return;
+        openLightbox(img.currentSrc || img.src, img.alt, item.dataset.caption || '');
+      });
+    });
+
+    mediaFigures.forEach(figure => {
+      const img = figure.querySelector('img');
+      const caption = figure.querySelector('figcaption');
+      if (!img) return;
+      img.addEventListener('click', event => {
+        event.stopPropagation();
+        openLightbox(img.currentSrc || img.src, img.alt, caption ? caption.innerHTML : '');
+      });
+    });
+
+    if (lb) lb.addEventListener('click', closeLightbox);
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+
+    const lightboxInner = lb ? lb.querySelector('div') : null;
+    if (lightboxInner) lightboxInner.addEventListener('click', event => event.stopPropagation());
+
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
+  })();
+</script>
+</body>
+</html>
