@@ -235,6 +235,17 @@
   .post-media.grid-2 > figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .post-media.grid-2 > figure:last-child:nth-child(odd) img { aspect-ratio: 16 / 9; }
 
+  /* Link preview cards for external coverage (thumbnail loads from the publisher) */
+  .link-card { display: grid; grid-template-columns: 260px minmax(0, 1fr); margin: 0 18px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--paper); color: inherit; font-weight: 400; transition: border-color .15s ease, box-shadow .15s ease; }
+  .link-card:hover { text-decoration: none; border-color: var(--line-strong); box-shadow: var(--shadow); }
+  .link-card-thumb { background: #efeeea; }
+  .link-card-thumb img { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .link-card-text { padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; }
+  .link-card-source { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  .link-card-title { color: var(--ink); font-size: 15.5px; font-weight: 700; line-height: 1.35; }
+  .link-card-cta { color: var(--uq-purple); font-size: 13px; font-weight: 700; margin-top: 4px; }
+  @media (max-width: 640px) { .link-card { grid-template-columns: 1fr; } }
+
   .feed-empty { padding: 26px 18px; text-align: center; color: var(--muted); font-size: 14px; }
 
   /* ---------- Right rail ---------- */
@@ -684,6 +695,14 @@
               <p>An ABC News investigation into the online persona &ldquo;Bindi Raye&rdquo; found that the apparent FIFO worker was a generative-AI fabrication. The ABC independently sought analysis from the University of Queensland&rsquo;s Cyber Forensics Lab to examine telltale signs across the account&rsquo;s images and videos.</p>
               <p>Dr Priyanka Singh highlighted lip-sync mismatches, frame-to-frame inconsistencies and unrealistic shadows among the indicators of synthetic generation. The story examines the growing difficulty of recognising fabricated online identities as generative AI becomes more accessible and convincing.</p>
             </div>
+            <a class="link-card" href="https://www.abc.net.au/news/2026-09-24/ai-women-fifo-worker-adult-content/107158248" target="_blank" rel="noopener">
+              <span class="link-card-thumb"><img src="https://live-production.wcms.abc-cdn.net.au/6966502b04bee5d5f19fa768b5d742f2?impolicy=wcms_watermark_news&amp;cropH=533&amp;cropW=948&amp;xPos=972&amp;yPos=241&amp;width=862&amp;height=485&amp;imformat=generic" alt="ABC News story image for the Bindi Raye investigation" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'" /></span>
+              <span class="link-card-text">
+                <span class="link-card-source">ABC News &middot; abc.net.au</span>
+                <span class="link-card-title">Bindi Raye lives the ultimate FIFO lifestyle online. None of it is real</span>
+                <span class="link-card-cta">Read on ABC News &rarr;</span>
+              </span>
+            </a>
             <div class="post-actions">
               <a href="https://www.abc.net.au/news/2026-09-24/ai-women-fifo-worker-adult-content/107158248" target="_blank" rel="noopener">Read ABC story &rarr;</a>
               <a href="#detail-deepfake" data-open-area="deepfake">Our deepfake research &rarr;</a>
@@ -730,6 +749,14 @@
               <p>In a story examining the growing threat of AI-enabled romance scams, Priyanka analysed a deepfake video used to deceive an Australian victim, identifying subtle &mdash; and not so subtle &mdash; digital distortions that exposed the fraud.</p>
               <p>Her insights highlighted the increasing sophistication of deepfake technology and reinforced the critical role of cybersecurity research in helping individuals recognise and protect themselves against emerging online threats.</p>
             </div>
+            <a class="link-card" href="https://www.nine.com.au/australia-news/a-current-affair/michael-thought-he-d-found-his-soulmate-then-came-a-cruel-twist-20260826-p60rw0.html" target="_blank" rel="noopener">
+              <span class="link-card-thumb"><img src="https://static.ffx.io/images/$zoom_0.552%2C$multiply_2%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_0/t_crop_custom/c_scale%2Cw_1200%2Cq_88%2Cf_auto/25bff0d2732021a98b52809156dfd90fa25bed18a1fb7aecba2cef05f9b86064" alt="A Current Affair story image on a deepfake romance scam" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'" /></span>
+              <span class="link-card-text">
+                <span class="link-card-source">A Current Affair &middot; 9News</span>
+                <span class="link-card-title">Michael thought he&rsquo;d found his soulmate, then came a cruel twist</span>
+                <span class="link-card-cta">Read on 9News &rarr;</span>
+              </span>
+            </a>
             <div class="post-actions">
               <a href="https://www.nine.com.au/australia-news/a-current-affair/michael-thought-he-d-found-his-soulmate-then-came-a-cruel-twist-20260826-p60rw0.html" target="_blank" rel="noopener">Read article &rarr;</a>
               <a href="https://www.youtube.com/watch?v=ncDp5sLzI68&amp;t=2s" target="_blank" rel="noopener">Watch segment &rarr;</a>
