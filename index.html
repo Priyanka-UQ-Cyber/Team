@@ -246,6 +246,20 @@
   .link-card-cta { color: var(--uq-purple); font-size: 13px; font-weight: 700; margin-top: 4px; }
   @media (max-width: 640px) { .link-card { grid-template-columns: 1fr; } }
 
+  /* Tool illustration: high-level flow, stacks vertically on small screens */
+  .tool-flow { margin-top: 16px; padding: 16px; border-radius: var(--radius-sm); background: var(--uq-tint); border: 1px solid #e4dbef; }
+  .tool-flow-head { color: var(--uq-purple); font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+  .tool-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; counter-reset: step; }
+  .tool-step { position: relative; background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--uq-purple); border-radius: var(--radius-sm); padding: 11px 11px 12px; }
+  .tool-step::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; background: var(--uq-purple); color: #fff; font-size: 11px; font-weight: 800; }
+  .tool-step:not(:last-child)::after { content: "\2192"; position: absolute; right: -17px; top: 50%; transform: translateY(-50%); color: var(--uq-purple); font-weight: 800; font-size: 15px; }
+  .tool-step strong { display: block; margin-top: 7px; color: var(--ink); font-size: 13.5px; line-height: 1.3; }
+  .tool-step span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+  @media (max-width: 920px) {
+    .tool-steps { grid-template-columns: 1fr; gap: 18px; }
+    .tool-step:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -17px; transform: translateX(-50%); }
+  }
+
   .feed-empty { padding: 26px 18px; text-align: center; color: var(--muted); font-size: 14px; }
 
   /* ---------- Right rail ---------- */
@@ -371,7 +385,8 @@
   .team-card { padding: 20px; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
   .team-card:hover { transform: translateY(-2px); border-color: var(--uq-purple); box-shadow: var(--shadow); }
   .team-photo { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; background: var(--uq-tint); margin-bottom: 13px; border: 1px solid var(--line); }
-  .team-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .team-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .team-photo.initials { display: grid; place-items: center; color: var(--uq-purple); font-size: 24px; font-weight: 800; letter-spacing: 0.02em; }
   .team-name { color: var(--ink); font-size: 16.5px; font-weight: 800; }
   .team-role { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
   .team-keywords { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
@@ -481,7 +496,7 @@
         <span class="featured-flag">Featured &middot; ACM Multimedia 2026</span>
         <h3>IMPACT 2026 brings persuasion-aware misinformation research to ACM Multimedia in Rio de Janeiro</h3>
         <p>Our lab co-organised <strong>IMPACT: Impact-aware Multimodal Persuasive Analysis and Contextual Trust</strong>, a full-day workshop held on 10 November 2026 as part of ACM Multimedia 2026 in Rio de Janeiro, Brazil. The workshop asked how multimedia misinformation is built to persuade, and what detection, provenance and verification need to look like once content is optimised for impact rather than simply manipulated.</p>
-        <p>The programme featured four keynotes from <strong class="speaker">Mohan Kankanhalli</strong> (National University of Singapore), <strong class="speaker">Vivek K. Singh</strong> (Rutgers University), <strong class="speaker">Abdulmotaleb El Saddik</strong> (University of Ottawa) and <strong class="speaker">Siwei Lyu</strong> (University at Buffalo, SUNY).</p>
+        <p>The programme featured four keynotes from <strong class="speaker">Prof. Mohan Kankanhalli</strong> (National University of Singapore), <strong class="speaker">Prof. Vivek K. Singh</strong> (Rutgers University), <strong class="speaker">Prof. Abdulmotaleb El Saddik</strong> (University of Ottawa) and <strong class="speaker">Prof. Siwei Lyu</strong> (University at Buffalo, SUNY).</p>
         <p class="featured-meta">ACM Multimedia 2026 &middot; Rio de Janeiro, Brazil &middot; 10 November 2026</p>
         <div class="featured-actions">
           <a class="btn btn-primary" href="https://impact-initiative.github.io/" target="_blank" rel="noopener">Workshop website &rarr;</a>
@@ -516,6 +531,81 @@
 
         <div class="feed" id="feedList">
 
+          <!-- POST: Queensland Police Service meeting
+               Photos: images/QLD3.jpg and images/QLD_1.jpg -->
+          <article class="panel post" id="qps-meeting" data-cat="event">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>AI-enabled Cyber Forensics Lab</strong>
+                <span>Industry and government engagement</span>
+                <time datetime="2026-12-07">7 December 2026</time>
+              </div>
+              <span class="post-tag">QPS</span>
+            </div>
+            <div class="post-body">
+              <h3>Meeting with the Queensland Police Service on AI-enabled scams and manipulated media</h3>
+              <p>We met with the Queensland Police Service to talk through how AI-generated content is showing up in scams, impersonation and misinformation, and where our research can help. We demonstrated our APMM tool, which authenticates manipulated media and traces its provenance, using a real case to show how it can sit alongside the forensic tools investigators already use.</p>
+              <p>The conversation focused on what officers need from a verification tool in practice: fast triage, evidence they can check for themselves, and explanations that hold up when shared with colleagues and the public.</p>
+              <div class="tool-flow">
+                <div class="tool-flow-head">How our tool works</div>
+                <div class="tool-steps">
+                  <div class="tool-step"><strong>Submit content</strong><span>Images, video, audio, documents or links under question</span></div>
+                  <div class="tool-step"><strong>Detect manipulation</strong><span>Checks for synthetic generation and local edits</span></div>
+                  <div class="tool-step"><strong>Gather evidence</strong><span>Provenance signals and external sources that support or refute the claim</span></div>
+                  <div class="tool-step"><strong>Trace spread</strong><span>How the content moves and gains reach across networks</span></div>
+                  <div class="tool-step"><strong>Explain the verdict</strong><span>A plain-language report an investigator can review and act on</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="post-media grid-2">
+              <figure data-optional-media>
+                <img src="images/QLD3.jpg" alt="Lab members with Queensland Police Service representatives" loading="lazy" />
+                <figcaption>With the Queensland Police Service &middot; 7 December 2026</figcaption>
+              </figure>
+              <figure data-optional-media>
+                <img src="images/QLD_1.jpg" alt="Discussion between lab members and Queensland Police Service representatives" loading="lazy" />
+                <figcaption>Discussing AI-enabled scams and verification needs</figcaption>
+              </figure>
+            </div>
+            <div class="post-actions">
+              <a href="#detail-multimodal" data-open-area="multimodal">Our misinformation research &rarr;</a>
+              <a href="#contact">Work with us &rarr;</a>
+            </div>
+          </article>
+
+          <!-- POST: CSA Australia Summit 2026
+               Photo: images/CSA.JPEG -->
+          <article class="panel post" id="csa-summit" data-cat="event keynote">
+            <div class="post-head">
+              <div class="post-byline">
+                <strong>UQ Cyber &amp; Fortian</strong>
+                <span>Cloud Security Alliance Australia Summit 2026 &middot; UQ Brisbane City</span>
+                <time datetime="2026-11-20">20 November 2026</time>
+              </div>
+              <span class="post-tag">CSA Summit</span>
+            </div>
+            <div class="post-body">
+              <h3>UQ hosts the Cloud Security Alliance Australia Summit 2026</h3>
+              <p>On 20 November, UQ Cyber in the School of EECS and Fortian hosted the public Cloud Security Alliance Australia Summit 2026 at UQ Brisbane City. Attendees came from Caterpillar, Fortian, Suncorp (ANZ), Toll Group, a dental clinic, the University of the Sunshine Coast and UQ.</p>
+              <p>Two EECS speakers presented: <strong class="speaker">Prof. Ryan Ko</strong> on the new ARC Research Hub for Quantum Safety Testing, and <strong class="speaker">Dr Priyanka Singh</strong> on the authentication of manipulated digital media.</p>
+              <div class="keynotes">
+                <div class="keynotes-head">EECS speakers</div>
+                <div class="keynote-list">
+                <div class="keynote"><span class="kn-meta">Talk</span><span class="kn-name">Prof. Ryan Ko</span><span class="kn-aff">UQ Cyber Research Centre</span><span class="kn-title">The new ARC Research Hub for Quantum Safety Testing</span></div>
+                <div class="keynote"><span class="kn-meta">Talk</span><span class="kn-name">Dr Priyanka Singh</span><span class="kn-aff">School of EECS, UQ</span><span class="kn-title">Authentication of manipulated digital media</span></div>
+                </div>
+              </div>
+            </div>
+            <figure class="post-media" data-optional-media>
+              <img src="images/CSA.JPEG" alt="Dr Priyanka Singh presenting on manipulated digital media at the CSA Australia Summit 2026" loading="lazy" />
+              <figcaption><strong class="speaker">Dr Priyanka Singh</strong> on authenticating manipulated digital media &middot; CSA Australia Summit 2026 &middot; UQ Brisbane City</figcaption>
+            </figure>
+            <div class="post-actions">
+              <a href="#detail-deepfake" data-open-area="deepfake">Our deepfake research &rarr;</a>
+              <a href="#workshops">Related workshops &rarr;</a>
+            </div>
+          </article>
+
           <!-- POST: SDLT 2026
                Photos: images/SDLT2.JPG, SDLT1.JPG and SDLT.jpg (each hides until the file exists) -->
           <article class="panel post" data-cat="event keynote">
@@ -530,14 +620,14 @@
             <div class="post-body">
               <h3>UQ hosts the 10th Symposium on Distributed Ledger Technology</h3>
               <p>The tenth edition of SDLT came to UQ St Lucia on 19&ndash;20 November 2026, held in the Hawken Engineering Building and co-located with our Forensic Readiness Workshop the day before. Dr Priyanka Singh served as General Chair alongside Salil Kanhere (UNSW) and Shantanu Pal (Deakin University), with the lab coordinating the event on the ground.</p>
-              <p>Over two days, researchers, industry and policymakers worked through consensus and scalability, smart contracts, blockchain forensics and threat intelligence, decentralised identity and post-quantum ledgers. Keynotes came from <strong class="speaker">Rajat Subhra Chakraborty</strong>, <strong class="speaker">Dennis Desmond</strong>, <strong class="speaker">Surya Nepal</strong> and <strong class="speaker">John Flood</strong>. Accepted papers appear in Springer&rsquo;s CCIS series.</p>
+              <p>Over two days, researchers, industry and policymakers worked through consensus and scalability, smart contracts, blockchain forensics and threat intelligence, decentralised identity and post-quantum ledgers. Keynotes came from <strong class="speaker">Prof. Rajat Subhra Chakraborty</strong>, <strong class="speaker">Dennis Desmond</strong>, <strong class="speaker">Surya Nepal</strong> and <strong class="speaker">Prof. John Flood</strong>. Accepted papers appear in Springer&rsquo;s CCIS series.</p>
               <div class="keynotes">
                 <div class="keynotes-head">Keynote speakers</div>
                 <div class="keynote-list">
-                <div class="keynote"><span class="kn-meta">Keynote</span><span class="kn-name">Rajat Subhra Chakraborty</span><span class="kn-aff">IIT Kharagpur</span><span class="kn-title">Blockchain for semiconductor supply-chain trust</span></div>
+                <div class="keynote"><span class="kn-meta">Keynote</span><span class="kn-name">Prof. Rajat Subhra Chakraborty</span><span class="kn-aff">IIT Kharagpur</span><span class="kn-title">Blockchain for semiconductor supply-chain trust</span></div>
                 <div class="keynote"><span class="kn-meta">Keynote</span><span class="kn-name">Dennis Desmond</span><span class="kn-aff">RAVINN</span><span class="kn-title">Distributed ledgers as an evidence layer for AI-era cyber security</span></div>
                 <div class="keynote"><span class="kn-meta">Keynote</span><span class="kn-name">Surya Nepal</span><span class="kn-aff">CSIRO</span><span class="kn-title">Distributed trust for AI, quantum and 6G systems</span></div>
-                <div class="keynote"><span class="kn-meta">Keynote</span><span class="kn-name">John Flood</span><span class="kn-aff">Griffith University</span><span class="kn-title">Blockchain, trust, identity and society</span></div>
+                <div class="keynote"><span class="kn-meta">Keynote</span><span class="kn-name">Prof. John Flood</span><span class="kn-aff">Griffith University</span><span class="kn-title">Blockchain, trust, identity and society</span></div>
                 </div>
               </div>
             </div>
@@ -587,8 +677,8 @@
                 </div>
               </div>
               <ul class="post-points">
-                <li><strong>Student demo:</strong> V8 heap analysis for malware detection (<strong class="speaker">Jack Holman</strong> and <strong class="speaker">Noah Trevena</strong>)</li>
-                <li><strong>AEA Ignite showcase:</strong> APMM, Authentication and Provenance of Manipulated Multi-Media (<strong class="speaker">Gagandeep Singh</strong>, <strong class="speaker">Samudi Amarasinghe</strong> and <strong class="speaker">Lukas Zhang</strong>), covering multimedia authentication, evidence-based misinformation detection and graph-based analysis</li>
+                <li><strong>Student demo:</strong> V8 heap analysis for malware detection (Jack Holman and Noah Trevena)</li>
+                <li><strong>AEA Ignite showcase:</strong> APMM, Authentication and Provenance of Manipulated Multi-Media (Gagandeep Singh, Samudi Amarasinghe and Lukas Zhang), covering multimedia authentication, evidence-based misinformation detection and graph-based analysis</li>
               </ul>
             </div>
             <div class="post-media grid-2">
@@ -616,7 +706,7 @@
           </article>
 
           <!-- POST: IMPACT 2026 @ ACM MM, Rio
-               Event photos: images/IMPACT2.JPG and IMPACT4.jpg (the group collage is the featured image above).
+               The group collage is the featured image above; lab presentation photos live in the gallery.
                Recording screenshots: images/keynotes/impact-keynote-1..5.jpg -->
           <article class="panel post" id="impact-2026" data-cat="event keynote">
             <div class="post-head">
@@ -629,29 +719,19 @@
             </div>
             <div class="post-body">
               <h3>IMPACT 2026 workshop held at ACM Multimedia in Rio de Janeiro</h3>
-              <p>IMPACT ran as a full-day workshop at ACM Multimedia 2026, organised by Dr Priyanka Singh, Prof. Xue Li (UQ), Prof. Pradeep K. Atrey (University at Albany, SUNY) and Gagandeep Singh. Of ten submissions, nine went to full review and eight were accepted, four of them from our lab.</p>
-              <p>Four invited keynotes anchored the programme. <strong class="speaker">Mohan Kankanhalli</strong> opened the day by pushing misinformation defence beyond deepfake detection, <strong class="speaker">Vivek K. Singh</strong> examined AI safety and persuasion, <strong class="speaker">Abdulmotaleb El Saddik</strong> reimagined digital twins in the age of AI, and <strong class="speaker">Siwei Lyu</strong> closed with deepfake detection in practice. A dedicated session presented the T-IMPACT Challenge, built on our severity-aware benchmark for contextual image&ndash;text manipulation.</p>
+              <p>IMPACT ran as a full-day workshop at ACM Multimedia 2026, organised by Dr Priyanka Singh, Prof. Xue Li (UQ), Prof. Pradeep K. Atrey (University at Albany, SUNY) and Gagandeep Singh.</p>
+              <p>Four invited keynotes anchored the programme. <strong class="speaker">Prof. Mohan Kankanhalli</strong> opened the day by pushing misinformation defence beyond deepfake detection, <strong class="speaker">Prof. Vivek K. Singh</strong> examined AI safety and persuasion, <strong class="speaker">Prof. Abdulmotaleb El Saddik</strong> reimagined digital twins in the age of AI, and <strong class="speaker">Prof. Siwei Lyu</strong> closed with deepfake detection in practice. A dedicated session presented the T-IMPACT Challenge, built on our severity-aware benchmark for contextual image&ndash;text manipulation.</p>
               <div class="keynotes">
                 <div class="keynotes-head">Keynote speakers</div>
                 <div class="keynote-list">
-                <div class="keynote"><span class="kn-meta">Keynote &middot; 09:10 BRT</span><span class="kn-name">Mohan Kankanhalli</span><span class="kn-aff">National University of Singapore</span><span class="kn-title">Pushing Misinformation Defense Beyond Deepfake Detection</span></div>
-                <div class="keynote"><span class="kn-meta">Keynote &middot; 11:00 BRT</span><span class="kn-name">Vivek K. Singh</span><span class="kn-aff">Rutgers, The State University of New Jersey</span><span class="kn-title">AI Safety and Persuasion</span></div>
-                <div class="keynote"><span class="kn-meta">Keynote &middot; 14:00 BRT</span><span class="kn-name">Abdulmotaleb El Saddik</span><span class="kn-aff">University of Ottawa</span><span class="kn-title">From Mirror to Companion: Reimagining Digital Twins in the Age of AI</span></div>
-                <div class="keynote"><span class="kn-meta">Keynote &middot; 16:15 BRT</span><span class="kn-name">Siwei Lyu</span><span class="kn-aff">University at Buffalo, SUNY</span><span class="kn-title">Detecting Deepfakes in Practice: From Trace to Evidence</span></div>
+                <div class="keynote"><span class="kn-meta">Keynote &middot; 09:10 BRT</span><span class="kn-name">Prof. Mohan Kankanhalli</span><span class="kn-aff">National University of Singapore</span><span class="kn-title">Pushing Misinformation Defense Beyond Deepfake Detection</span></div>
+                <div class="keynote"><span class="kn-meta">Keynote &middot; 11:00 BRT</span><span class="kn-name">Prof. Vivek K. Singh</span><span class="kn-aff">Rutgers, The State University of New Jersey</span><span class="kn-title">AI Safety and Persuasion</span></div>
+                <div class="keynote"><span class="kn-meta">Keynote &middot; 14:00 BRT</span><span class="kn-name">Prof. Abdulmotaleb El Saddik</span><span class="kn-aff">University of Ottawa</span><span class="kn-title">From Mirror to Companion: Reimagining Digital Twins in the Age of AI</span></div>
+                <div class="keynote"><span class="kn-meta">Keynote &middot; 16:15 BRT</span><span class="kn-name">Prof. Siwei Lyu</span><span class="kn-aff">University at Buffalo, SUNY</span><span class="kn-title">Detecting Deepfakes in Practice: From Trace to Evidence</span></div>
                 </div>
               </div>
             </div>
-            <div class="post-media grid-2">
-              <figure data-optional-media>
-                <img src="images/IMPACT2.JPG" alt="Paper presentation at the IMPACT 2026 workshop, ACM Multimedia 2026" loading="lazy" />
-                <figcaption>Paper session &middot; IMPACT 2026 &middot; Rio de Janeiro</figcaption>
-              </figure>
-              <figure data-optional-media>
-                <img src="images/IMPACT4.jpg" alt="Oral presentation during the IMPACT 2026 workshop" loading="lazy" />
-                <figcaption>Oral presentation &middot; IMPACT 2026</figcaption>
-              </figure>
-            </div>
-            <p class="media-label">From the keynote recordings</p>
+<p class="media-label">From the keynote recordings</p>
             <div class="post-media shots" style="border-top:0;">
               <figure class="hero">
                 <img src="images/keynotes/impact-keynote-1.jpg" alt="Keynote slide: From Seeing Is Believing to Seeing Is Disbelieving?" loading="lazy" />
@@ -666,8 +746,8 @@
                 <figcaption>Keynote session &middot; IMPACT 2026</figcaption>
               </figure>
               <figure>
-                <img src="images/keynotes/impact-keynote-4.jpg" alt="Title slide of the keynote by Siwei Lyu, University at Buffalo, at IMPACT 2026" loading="lazy" />
-                <figcaption><strong class="speaker">Siwei Lyu</strong> &middot; University at Buffalo, SUNY &middot; &ldquo;Beyond Real/DeepFake&rdquo;</figcaption>
+                <img src="images/keynotes/impact-keynote-4.jpg" alt="Title slide of the keynote by Prof. Siwei Lyu, University at Buffalo, at IMPACT 2026" loading="lazy" />
+                <figcaption><strong class="speaker">Prof. Siwei Lyu</strong> &middot; University at Buffalo, SUNY &middot; &ldquo;Beyond Real/DeepFake&rdquo;</figcaption>
               </figure>
               <figure>
                 <img src="images/keynotes/impact-keynote-5.jpg" alt="Keynote speaker presenting remotely at IMPACT 2026" loading="lazy" />
@@ -861,12 +941,12 @@
             <div class="post-body">
               <h3>PP-MisDet at CVPR 2026: keynotes and full recording</h3>
               <p><strong>PP-MisDet: From Perception to Persuasion &mdash; Challenges and Advances in Misinformation Detection in Society</strong> ran on 4 June 2026 in Room 113 of the Colorado Convention Center, Denver, organised by Dr Priyanka Singh, Prof. Xue Li and A/Prof. Pradeep K. Atrey. The workshop covered multimodal misinformation, falsified visual evidence, trustworthy evaluation and high-stakes societal impact.</p>
-              <p>Three keynotes looked at misinformation through human behaviour: <strong class="speaker">Mohan Kankanhalli</strong> rethought misinformation defence through the lens of human behaviour, <strong class="speaker">Gianluca Demartini</strong> showed how bias in LLMs can shape human decisions, and <strong class="speaker">Prof. Vimala Balakrishnan</strong> examined the psychology of digital deception in the age of AI. The full recording is now available on the CVPR 2026 virtual site.</p>
+              <p>Three keynotes looked at misinformation through human behaviour: <strong class="speaker">Prof. Mohan Kankanhalli</strong> rethought misinformation defence through the lens of human behaviour, <strong class="speaker">Prof. Gianluca Demartini</strong> showed how bias in LLMs can shape human decisions, and <strong class="speaker">Prof. Vimala Balakrishnan</strong> examined the psychology of digital deception in the age of AI. The full recording is now available on the CVPR 2026 virtual site.</p>
               <div class="keynotes">
                 <div class="keynotes-head">Keynote speakers</div>
                 <div class="keynote-list">
-                <div class="keynote"><span class="kn-meta">Keynote</span><span class="kn-name">Mohan S. Kankanhalli</span><span class="kn-aff">National University of Singapore</span><span class="kn-title">Rethinking Misinformation Defense Through the Lens of Human Behaviour</span></div>
-                <div class="keynote"><span class="kn-meta">Keynote</span><span class="kn-name">Gianluca Demartini</span><span class="kn-aff">The University of Queensland</span><span class="kn-title">How Bias in LLMs can Influence Human Decisions</span></div>
+                <div class="keynote"><span class="kn-meta">Keynote</span><span class="kn-name">Prof. Mohan S. Kankanhalli</span><span class="kn-aff">National University of Singapore</span><span class="kn-title">Rethinking Misinformation Defense Through the Lens of Human Behaviour</span></div>
+                <div class="keynote"><span class="kn-meta">Keynote</span><span class="kn-name">Prof. Gianluca Demartini</span><span class="kn-aff">The University of Queensland</span><span class="kn-title">How Bias in LLMs can Influence Human Decisions</span></div>
                 <div class="keynote"><span class="kn-meta">Keynote</span><span class="kn-name">Prof. Vimala Balakrishnan</span><span class="kn-aff">Universiti Malaya</span><span class="kn-title">The Psychology of Digital Deception in the Age of AI</span></div>
                 </div>
               </div>
@@ -878,8 +958,8 @@
                 <figcaption>PP-MisDet &middot; CVPR 2026 &middot; Room 113, Colorado Convention Center, Denver</figcaption>
               </figure>
               <figure>
-                <img src="images/keynotes/cvpr-kankanhalli.jpg" alt="Title slide of the keynote by Mohan Kankanhalli, National University of Singapore" loading="lazy" />
-                <figcaption><strong class="speaker">Mohan Kankanhalli</strong> &middot; National University of Singapore</figcaption>
+                <img src="images/keynotes/cvpr-kankanhalli.jpg" alt="Title slide of the keynote by Prof. Mohan Kankanhalli, National University of Singapore" loading="lazy" />
+                <figcaption><strong class="speaker">Prof. Mohan Kankanhalli</strong> &middot; National University of Singapore</figcaption>
               </figure>
               <figure>
                 <img src="images/keynotes/cvpr-balakrishnan-slide.jpg" alt="Title slide of the keynote by Prof. Vimala Balakrishnan, Universiti Malaya" loading="lazy" />
@@ -890,12 +970,12 @@
                 <figcaption><strong class="speaker">Prof. Vimala Balakrishnan</strong> &middot; keynote</figcaption>
               </figure>
               <figure>
-                <img src="images/keynotes/cvpr-demartini.jpg" alt="Gianluca Demartini delivering his keynote remotely" loading="lazy" />
-                <figcaption><strong class="speaker">Gianluca Demartini</strong> &middot; keynote</figcaption>
+                <img src="images/keynotes/cvpr-demartini.jpg" alt="Prof. Gianluca Demartini delivering his keynote remotely" loading="lazy" />
+                <figcaption><strong class="speaker">Prof. Gianluca Demartini</strong> &middot; keynote</figcaption>
               </figure>
               <figure>
-                <img src="images/keynotes/cvpr-saha.jpg" alt="Sanjay Saha speaking at the PP-MisDet workshop" loading="lazy" />
-                <figcaption><strong class="speaker">Sanjay Saha</strong> &middot; PP-MisDet 2026</figcaption>
+                <img src="images/keynotes/cvpr-saha.jpg" alt="Prof. Xue Li speaking at the PP-MisDet workshop" loading="lazy" />
+                <figcaption><strong class="speaker">Prof. Xue Li</strong> &middot; Organising Co-Chair, UQ</figcaption>
               </figure>
               <figure>
                 <img src="images/keynotes/cvpr-priyanka-singh.jpg" alt="Dr Priyanka Singh speaking at the PP-MisDet workshop" loading="lazy" />
@@ -1035,6 +1115,8 @@
         <div class="panel rail-card">
           <h3>Recent events</h3>
           <ul class="rail-links">
+            <li><a href="#qps-meeting">Queensland Police Service meeting &middot; 7 Dec</a></li>
+            <li><a href="#csa-summit">CSA Australia Summit &middot; 20 Nov &middot; UQ Brisbane City</a></li>
             <li><a href="https://symposium-dlt.org/10th/" target="_blank" rel="noopener">SDLT 2026 &middot; 19&ndash;20 Nov &middot; UQ St Lucia</a></li>
             <li><a href="https://impact-initiative.github.io/Forensic-Readiness/" target="_blank" rel="noopener">Forensic Readiness Workshop &middot; 18 Nov &middot; UQ St Lucia</a></li>
             <li><a href="https://impact-initiative.github.io/" target="_blank" rel="noopener">IMPACT 2026 @ ACM MM &middot; 10 Nov &middot; Rio de Janeiro</a></li>
@@ -1492,7 +1574,7 @@
       <article class="panel card">
         <span class="tag">CVPR 2026</span>
         <h3>PP-MisDet: From Perception to Persuasion</h3>
-        <p><strong>From Perception to Persuasion: Challenges and Advances in Misinformation Detection in Society.</strong> A CVPR 2026 workshop on multimodal misinformation, falsified visual evidence, trustworthy evaluation and high-stakes societal impact. Keynotes by <strong class="speaker">Mohan Kankanhalli</strong>, <strong class="speaker">Gianluca Demartini</strong> and <strong class="speaker">Vimala Balakrishnan</strong>.</p>
+        <p><strong>From Perception to Persuasion: Challenges and Advances in Misinformation Detection in Society.</strong> A CVPR 2026 workshop on multimodal misinformation, falsified visual evidence, trustworthy evaluation and high-stakes societal impact. Keynotes by <strong class="speaker">Prof. Mohan Kankanhalli</strong>, <strong class="speaker">Prof. Gianluca Demartini</strong> and <strong class="speaker">Prof. Vimala Balakrishnan</strong>.</p>
         <p class="meta">CVPR 2026 &middot; Denver, USA</p>
         <div class="links">
           <a class="link" href="https://eecs.uq.edu.au/CVPR2026" target="_blank" rel="noopener">Workshop page &rarr;</a>
@@ -1503,7 +1585,7 @@
       <article class="panel card">
         <span class="tag">ACM MM 2026</span>
         <h3>IMPACT: Impact-aware Multimodal Persuasive Analysis and Contextual Trust</h3>
-        <p>A full-day ACM Multimedia 2026 workshop on multimedia-native, persuasion-optimised misinformation, contextual trust, provenance, robustness and human-centred verification, with eight accepted papers, the T-IMPACT Challenge and keynotes by <strong class="speaker">Mohan Kankanhalli</strong>, <strong class="speaker">Vivek K. Singh</strong>, <strong class="speaker">Abdulmotaleb El Saddik</strong> and <strong class="speaker">Siwei Lyu</strong>.</p>
+        <p>A full-day ACM Multimedia 2026 workshop on multimedia-native, persuasion-optimised misinformation, contextual trust, provenance, robustness and human-centred verification, with eight accepted papers, the T-IMPACT Challenge and keynotes by <strong class="speaker">Prof. Mohan Kankanhalli</strong>, <strong class="speaker">Prof. Vivek K. Singh</strong>, <strong class="speaker">Prof. Abdulmotaleb El Saddik</strong> and <strong class="speaker">Prof. Siwei Lyu</strong>.</p>
         <p class="meta">ACM Multimedia 2026 &middot; Rio de Janeiro, Brazil &middot; 10 November 2026</p>
         <div class="links">
           <a class="link" href="https://impact-initiative.github.io/" target="_blank" rel="noopener">Workshop page &rarr;</a>
@@ -1601,6 +1683,26 @@
 
     <div class="gallery-grid">
       <!-- Gallery holds only photos that are not already shown in the newsroom posts -->
+      <article class="gallery-item" data-optional-media data-gallery-image="QLD1" data-caption="Meeting with the Queensland Police Service, 7 December 2026.">
+        <div class="gallery-thumb">
+          <img src="images/QLD1.jpg" alt="Meeting with the Queensland Police Service" loading="lazy" />
+        </div>
+        <div class="gallery-caption">Queensland Police Service meeting &middot; December 2026</div>
+      </article>
+
+      <article class="gallery-item" data-optional-media data-gallery-image="IMPACT2" data-caption="Lab paper presentation at the IMPACT 2026 workshop, ACM Multimedia 2026, Rio de Janeiro.">
+        <div class="gallery-thumb">
+          <img src="images/IMPACT2.JPG" alt="Lab paper presentation at IMPACT 2026, Rio de Janeiro" loading="lazy" />
+        </div>
+        <div class="gallery-caption">IMPACT 2026 &middot; paper presentation</div>
+      </article>
+
+      <article class="gallery-item" data-optional-media data-gallery-image="IMPACT4" data-caption="Lab oral presentation at the IMPACT 2026 workshop, ACM Multimedia 2026, Rio de Janeiro.">
+        <div class="gallery-thumb">
+          <img src="images/IMPACT4.jpg" alt="Lab oral presentation at IMPACT 2026, Rio de Janeiro" loading="lazy" />
+        </div>
+        <div class="gallery-caption">IMPACT 2026 &middot; oral presentation</div>
+      </article>
 
       <article class="gallery-item" data-optional-media data-gallery-image="IMPACT5" data-caption="Christ the Redeemer, Rio de Janeiro, during ACM Multimedia 2026.">
         <div class="gallery-thumb">
@@ -1676,7 +1778,7 @@
         <div class="section-kicker">Team</div>
         <h2>People and mentoring</h2>
       </div>
-      <p class="section-intro">Leadership and student team across multimodal misinformation, audio deepfake detection and cyber forensics.</p>
+      <p class="section-intro">Leadership and student team across multimodal misinformation, audio deepfake detection, malware analysis and digital forensics.</p>
     </div>
 
     <div class="team-grid">
@@ -1696,20 +1798,19 @@
       <article class="panel team-card">
         <div class="team-photo"><img src="Gagandeep-Singh.jpg" alt="Gagandeep Singh" loading="lazy" /></div>
         <div class="team-name">Gagandeep Singh</div>
-        <div class="team-role">Research student &middot; School of EECS &middot; T-IMPACT initiative</div>
+        <div class="team-role">Researcher &middot; School of EECS</div>
         <div class="team-keywords">
           <span class="badge">Multimodal misinformation</span>
           <span class="badge">Scene plausibility</span>
           <span class="badge">Benchmarks</span>
         </div>
-        <p class="team-bio">I'm a research student in the School of Electrical Engineering and Computer Science at the University of Queensland. My work focuses on multimodal misinformation detection and extending state-of-the-art detectors. I also build benchmarks and pipelines that combine content-based manipulation detection with retrieval-based fact-checking.</p>
+        <p class="team-bio">I'm a researcher in the School of Electrical Engineering and Computer Science at the University of Queensland. My work focuses on multimodal misinformation detection and extending state-of-the-art detectors. I also build benchmarks and pipelines that combine content-based manipulation detection with retrieval-based fact-checking.</p>
         <a class="link" href="https://www.linkedin.com/in/gagandeep-singh-12a91b144" target="_blank" rel="noopener">LinkedIn &rarr;</a>
       </article>
 
       <article class="panel team-card">
         <div class="team-photo"><img src="Samudi.jpg" alt="Samudi Amarasinghe" loading="lazy" /></div>
         <div class="team-name">Samudi Amarasinghe</div>
-        <div class="team-role">Master's student &middot; School of EECS</div>
         <div class="team-keywords">
           <span class="badge">Misinformation</span>
           <span class="badge">Cybersecurity</span>
@@ -1722,7 +1823,6 @@
       <article class="panel team-card">
         <div class="team-photo"><img src="Urawee.jpg" alt="Urawee Thani" loading="lazy" /></div>
         <div class="team-name">Urawee Thani</div>
-        <div class="team-role">Software Engineering thesis student &middot; School of EECS</div>
         <div class="team-keywords">
           <span class="badge">Machine learning</span>
           <span class="badge">Audio deepfake detection</span>
@@ -1730,6 +1830,60 @@
         </div>
         <p class="team-bio">I'm a software engineering student currently undertaking a thesis in machine learning, speech processing, and audio deepfake detection. My recent work focuses on cross-domain generalisation and improving the robustness of AI models across diverse datasets and real-world conditions.</p>
         <a class="link" href="https://www.linkedin.com/in/uraweeThani" target="_blank" rel="noopener">LinkedIn &rarr;</a>
+      </article>
+
+      <article class="panel team-card">
+        <div class="team-photo" data-initials="LZ"><img src="https://impact-initiative.github.io/Forensic-Readiness/images/Lukas.JPG" alt="Lukas Zhang" loading="lazy" /></div>
+        <div class="team-name">Lukas Zhang</div>
+        <div class="team-keywords">
+          <span class="badge">Graph neural networks</span>
+          <span class="badge">Misinformation propagation</span>
+          <span class="badge">Social media</span>
+        </div>
+        <p class="team-bio">Works on graph-based misinformation detection on social media, modelling how content spreads to support provenance analysis within the APMM project.</p>
+      </article>
+
+      <article class="panel team-card">
+        <div class="team-photo" data-initials="JH"><img src="https://impact-initiative.github.io/Forensic-Readiness/images/JackHolman.jpg" alt="Jack Holman" loading="lazy" /></div>
+        <div class="team-name">Jack Holman</div>
+        <div class="team-keywords">
+          <span class="badge">Malware analysis</span>
+          <span class="badge">Memory forensics</span>
+          <span class="badge">V8 heap</span>
+        </div>
+        <p class="team-bio">Works with Noah Trevena on V8 heap analysis for malware detection, extracting JavaScript heap evidence to support digital investigations.</p>
+      </article>
+
+      <article class="panel team-card">
+        <div class="team-photo" data-initials="NT"><img src="https://impact-initiative.github.io/Forensic-Readiness/images/Noah.jpeg" alt="Noah Trevena" loading="lazy" /></div>
+        <div class="team-name">Noah Trevena</div>
+        <div class="team-keywords">
+          <span class="badge">Malware analysis</span>
+          <span class="badge">Memory forensics</span>
+          <span class="badge">V8 heap</span>
+        </div>
+        <p class="team-bio">Works with Jack Holman on V8 heap analysis for malware detection, extracting JavaScript heap evidence to support digital investigations.</p>
+      </article>
+
+      <article class="panel team-card">
+        <div class="team-photo initials" aria-hidden="true">AK</div>
+        <div class="team-name">Aditya Kumar</div>
+        <div class="team-keywords">
+          <span class="badge">Digital forensics</span>
+          <span class="badge">Detection engineering</span>
+          <span class="badge">Velociraptor</span>
+        </div>
+        <p class="team-bio">Co-author of the Velociraptor Unified Detection-Forensics Methodology, which links Sigma detection rules to targeted forensic evidence acquisition.</p>
+      </article>
+
+      <article class="panel team-card">
+        <div class="team-photo initials" aria-hidden="true">H</div>
+        <div class="team-name">Harshith</div>
+      </article>
+
+      <article class="panel team-card">
+        <div class="team-photo initials" aria-hidden="true">MH</div>
+        <div class="team-name">Ming-Hui</div>
       </article>
     </div>
   </div>
@@ -1829,7 +1983,9 @@
     document.querySelectorAll('.profile-photo img, .team-photo img, .rail-profile .avatar img').forEach(img => {
       img.addEventListener('error', () => {
         const wrap = img.closest('.profile-photo, .team-photo, .avatar');
-        if (wrap) wrap.style.display = 'none';
+        if (!wrap) return;
+        if (wrap.dataset.initials) { wrap.classList.add('initials'); wrap.textContent = wrap.dataset.initials; }
+        else wrap.style.display = 'none';
       });
     });
 
